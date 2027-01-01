@@ -1,5 +1,7 @@
 # BLUEX On-chain Audit Snapshot
 
+> Historical snapshot from September 2026. See [the more recent project checks](VERIFICATION-EVIDENCE.md).
+
 Final post-revocation audit: 2026-09-13 19:49 UTC
 
 Sources: direct TON Center contract get-method calls plus TONAPI indexer confirmation.
@@ -34,14 +36,3 @@ Sources: direct TON Center contract get-method calls plus TONAPI indexer confirm
 - Decimals: `9`
 
 The metadata cleanup was completed before ownership revocation.
-
-## Remaining launch work
-
-Ownership/supply finalization is complete. Remaining work is market-facing rather than contract-admin work:
-
-1. Choose the launch price / initial pool ratio.
-2. Choose the amount of initial liquidity and pair asset.
-3. Create or rebalance the intended DEX liquidity pool.
-4. Complete token verification/listing processes where applicable.
-
-Because ownership is revoked, contract-admin metadata changes and additional minting are no longer available.

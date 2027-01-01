@@ -58,25 +58,10 @@ Before a claim is accepted, the system should verify at least:
 7. The backend/distributor verifies that the claim is unused before transferring BLUEX.
 8. Claim transaction hash and amount are recorded for reconciliation.
 
-The first production claim should use a small capped pool until the complete flow has been tested with real wallets.
+Test on a non-production network first. Any production program requires a funded allocation, explicit terms, user consent, an independent review and reconciliation.
 
-## Supply lock / admin plan
+## Current constraints
 
-Current metadata, distribution wallets and operational process must be finalized before admin rights are revoked. The intended final state is a capped supply with no future minting capability while retaining burn support where supported by the Jetton wallet implementation.
+The [January master checks](VERIFICATION-EVIDENCE.md) report disabled minting and no administrator. A rewards program must use existing BLUEX. The draft percentages above do not establish wallet balances or reserve any funds. No token claim is activated by this document.
 
-Do **not** revoke or burn admin control until:
-
-- metadata and logo URLs are final;
-- distribution and treasury wallet structure is final;
-- claim/distributor flow has been tested;
-- no required contract-level metadata change remains;
-- a fresh on-chain audit confirms the expected supply and administrator.
-
-## Next engineering milestones
-
-- Create dedicated allocation wallets / accounting for community, liquidity, treasury, team and ecosystem buckets.
-- Add a season settlement table to BlueTap.
-- Add claim eligibility and anti-abuse checks.
-- Implement TON distributor/claim service with idempotency and reconciliation.
-- Test end-to-end on TON testnet or with a deliberately small production tranche.
-- Only after final verification, disable future minting / revoke admin according to the Jetton contract's supported mechanism.
+A customer could pay a consenting provider directly for verified GPU work, covering the transfer fee in GRAM. This would require an actual customer, payment terms and a reliable mechanism for handling failed jobs. A transfer of rewards is distinct from a market trade. Avoid rewarding transactions, repeated swaps or wallet counts.

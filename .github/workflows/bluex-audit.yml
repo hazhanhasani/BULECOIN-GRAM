@@ -12,10 +12,17 @@ permissions:
 
 jobs:
   audit:
+    if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     env:
       JETTON_MASTER: EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check expected master values
+        run: node tools/check.mjs master
       - name: Query BLUEX contract directly
         shell: bash
         run: |

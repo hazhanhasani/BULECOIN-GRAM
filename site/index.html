@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="BlueCoin (BLUEX) is a fixed-supply community token on TON with permanently disabled minting and live liquidity on STON.fi.">
+  <meta name="description" content="Check the BlueCoin (BLUEX) master contract, supply, pool reserves and Tonkeeper review history on TON.">
   <meta property="og:title" content="BlueCoin (BLUEX) — Fixed Supply on TON">
-  <meta property="og:description" content="100,000,000 BLUEX. Minting permanently disabled. Ownership revoked. Trade on STON.fi.">
+  <meta property="og:description" content="Check the BLUEX address, supply and market data before using this TON community token.">
   <meta property="og:image" content="https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png">
   <meta property="og:type" content="website">
   <title>BlueCoin (BLUEX) — TON</title>
@@ -26,7 +26,7 @@
         <a href="#contract">Contract</a>
         <a href="#about">About</a>
       </div>
-      <a class="button button-small" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">Trade BLUEX</a>
+      <a class="button button-small" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">View pool</a>
     </nav>
   </header>
 
@@ -34,16 +34,17 @@
     <section class="hero container">
       <div class="hero-copy">
         <div class="eyebrow"><span class="dot"></span> TON Mainnet · Fixed supply</div>
-        <h1>A transparent community token built on TON.</h1>
-        <p class="lead">BlueCoin (BLUEX) has a permanently fixed supply of 100,000,000 tokens. Minting is disabled, ownership has been revoked, and liquidity is available on STON.fi.</p>
+        <h1>BlueCoin on TON</h1>
+        <p class="lead">BLUEX is a community token with a supply cap of 100 million. Check the original contract and the depth of its market before exchanging any tokens.</p>
         <div class="hero-actions">
           <a class="button" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">Open STON.fi pool</a>
           <a class="button button-secondary" href="https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ" target="_blank" rel="noopener">View on Tonviewer</a>
           <a class="button button-secondary" href="https://t.me/bluecoinx" target="_blank" rel="noopener">Join Telegram</a>
         </div>
         <div class="verification-note">
-          <span class="status-pill">Verification under review</span>
-          <a href="https://github.com/tonkeeper/ton-assets/pull/6222" target="_blank" rel="noopener">Tonkeeper ton-assets PR #6222 ↗</a>
+          <span class="status-pill">Tonkeeper submissions closed</span>
+          <a href="https://github.com/tonkeeper/ton-assets/pull/6222" target="_blank" rel="noopener">Review #6222 ↗</a>
+          <a href="https://github.com/tonkeeper/ton-assets/pull/6529" target="_blank" rel="noopener">Review #6529 ↗</a>
         </div>
       </div>
 
@@ -54,7 +55,7 @@
           <div class="ticker">BLUEX</div>
         </div>
         <div class="token-grid">
-          <div><span>Supply</span><strong>100,000,000</strong></div>
+          <div><span>Supply cap</span><strong>100,000,000</strong></div>
           <div><span>Decimals</span><strong>9</strong></div>
           <div><span>Mintable</span><strong class="good">No</strong></div>
           <div><span>Admin</span><strong class="good">Revoked</strong></div>
@@ -65,46 +66,58 @@
     <section id="market" class="section soft-section">
       <div class="container">
         <div class="section-heading">
-          <div><span class="kicker">Live market</span><h2>BLUEX / GRAM on STON.fi</h2></div>
-          <div id="liveStatus" class="live-status"><span></span> Loading pool data…</div>
+          <div><span class="kicker">Market data</span><h2>BLUEX / GRAM on STON.fi</h2></div>
+          <div id="liveStatus" class="live-status" role="status"><span class="pulse"></span><b id="poolTime">Checking STON.fi…</b></div>
         </div>
         <div class="metric-grid">
           <article class="metric-card">
-            <span>Pool price</span>
-            <strong id="priceGram">0.000718 GRAM</strong>
-            <small>per 1 BLUEX</small>
+            <span>Reserve ratio</span>
+            <strong id="priceGram">—</strong>
+            <small>GRAM per BLUEX</small>
           </article>
           <article class="metric-card">
-            <span>Pool ratio</span>
-            <strong id="poolRatio">1,392 BLUEX</strong>
-            <small>per 1 GRAM</small>
+            <span>Inverse ratio</span>
+            <strong id="poolRatio">—</strong>
+            <small>BLUEX per GRAM</small>
           </article>
           <article class="metric-card">
             <span>GRAM reserve</span>
-            <strong id="gramReserve">5.0000</strong>
+            <strong id="gramReserve">—</strong>
             <small>GRAM</small>
           </article>
           <article class="metric-card">
             <span>BLUEX reserve</span>
-            <strong id="bluexReserve">6,960.19</strong>
+            <strong id="bluexReserve">—</strong>
             <small>BLUEX</small>
           </article>
         </div>
-        <p class="market-note">Initial pool reference was set near <strong>$0.001 per BLUEX</strong>. Market price changes with trades and the GRAM exchange rate. Pool values above are refreshed from the public STON.fi API when available.</p>
+        <div class="metric-grid market-context">
+          <article class="metric-card"><span>Pool liquidity</span><strong id="poolUsd">—</strong><small>STON.fi estimate</small></article>
+          <article class="metric-card"><span>Liquidity status</span><strong id="poolRisk">—</strong><small>STON.fi pool</small></article>
+          <article class="metric-card"><span>Holder addresses</span><strong id="holders">—</strong><small>Includes DEX contracts</small></article>
+          <article class="metric-card"><span>Indexed USD price</span><strong id="usdRate">—</strong><small>TonAPI per BLUEX</small></article>
+        </div>
+        <p class="market-note">A reserve ratio describes the current pool. Even a small swap may receive a very different rate. “No quote” means TonAPI returned zero. A dash means data could not be confirmed. Always check the amount you would receive before signing.</p>
+        <p class="market-note">Sources refresh every minute.
+          <a href="https://api.ston.fi/v1/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX">Pool data</a> ·
+          <a href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ">Token data</a> ·
+          <a href="https://tonapi.io/v2/rates?tokens=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ&amp;currencies=usd,ton">Indexed rate</a>
+        </p>
+        <noscript>Live data requires JavaScript. You can open the data sources above directly.</noscript>
       </div>
     </section>
 
     <section id="security" class="section container">
-      <div class="section-heading simple"><div><span class="kicker">On-chain guarantees</span><h2>Supply rules that cannot be changed.</h2></div></div>
+      <div class="section-heading simple"><div><span class="kicker">Contract checks · 2 January 2027 (Tehran)</span><h2>What the contract reports</h2></div></div>
       <div class="feature-grid">
-        <article class="feature-card"><div class="icon">100M</div><h3>Fixed total supply</h3><p>The final supply is 100,000,000 BLUEX with 9 decimals.</p></article>
-        <article class="feature-card"><div class="icon">✓</div><h3>Minting disabled</h3><p>The jetton contract reports minting as disabled. No additional BLUEX can be created.</p></article>
-        <article class="feature-card"><div class="icon">∅</div><h3>Ownership revoked</h3><p>The privileged admin has been removed, locking contract-admin operations.</p></article>
-        <article class="feature-card"><div class="icon">↗</div><h3>Publicly auditable</h3><p>Contract, pool, audit workflow and verification request are public.</p></article>
+        <article class="feature-card"><div class="icon">100M</div><h3>Issued supply</h3><p>The contract reported 100,000,000 BLUEX with nine decimals.</p></article>
+        <article class="feature-card"><div class="icon">✓</div><h3>Minting disabled</h3><p>The master reported minting disabled. A GPU cannot create more BLUEX.</p></article>
+        <article class="feature-card"><div class="icon">∅</div><h3>Ownership revoked</h3><p>The contract returned no active or pending administrator.</p></article>
+        <article class="feature-card"><div class="icon">↗</div><h3>Review history</h3><p>Both previous requests closed without a merge. TonAPI reported no verification on the date shown above.</p></article>
       </div>
       <div class="proof-row">
-        <a href="https://github.com/hazhanhasani/BULECOIN-GRAM/blob/main/AUDIT.md" target="_blank" rel="noopener">Read final on-chain audit ↗</a>
-        <a href="https://github.com/hazhanhasani/BULECOIN-GRAM/actions" target="_blank" rel="noopener">GitHub Actions audits ↗</a>
+        <a href="https://github.com/hazhanhasani/BULECOIN-GRAM/blob/main/VERIFICATION-EVIDENCE.md" target="_blank" rel="noopener">Read the project checks ↗</a>
+        <a href="https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data" target="_blank" rel="noopener">Check the contract response ↗</a>
       </div>
     </section>
 
@@ -135,22 +148,22 @@
     <section id="about" class="section container about-layout">
       <div>
         <span class="kicker">About BlueCoin</span>
-        <h2>Simple token design. Public infrastructure.</h2>
+        <h2>Token distribution</h2>
       </div>
       <div class="about-copy">
-        <p>BlueCoin (BLUEX) is a community-driven digital token built on TON for fast, low-cost and secure transfers. The contract is finalized: the metadata is locked, minting is disabled and ownership is revoked.</p>
-        <p>The project is currently completing ecosystem verification and expanding its public infrastructure. Detailed allocation and utility plans will be published only after they are finalized.</p>
+        <p>On 2 January 2027 (Tehran), one address held about 99.993% of BLUEX. One of the three reported holders was a DEX contract. This concentration and the small pool can make it difficult to sell.</p>
+        <p>Allocation plans are drafts. No GPU reward or claim program is live through this site. This site never requests a recovery phrase, wallet connection or activation payment.</p>
         <div class="link-list">
           <a href="https://t.me/bluecoinx" target="_blank" rel="noopener">Official Telegram <span>↗</span></a>
           <a href="https://github.com/hazhanhasani/BULECOIN-GRAM" target="_blank" rel="noopener">Project repository <span>↗</span></a>
-          <a href="https://github.com/tonkeeper/ton-assets/pull/6222" target="_blank" rel="noopener">Verification request <span>↗</span></a>
+          <a href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/holders?limit=10&amp;offset=0" target="_blank" rel="noopener">Holder balances <span>↗</span></a>
           <a href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">STON.fi pool <span>↗</span></a>
         </div>
       </div>
     </section>
 
     <section class="section container cta">
-      <div><span class="kicker">BLUEX on TON</span><h2>Verify first. Trade second.</h2><p>Check the official contract address before interacting with any token or pool.</p></div>
+      <div><span class="kicker">BLUEX on TON</span><h2>Check the token address</h2><p>Check the official contract address before interacting with any token or pool.</p></div>
       <a class="button" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">Open official pool</a>
     </section>
   </main>
@@ -163,6 +176,6 @@
     </div>
   </footer>
 
-  <script src="./app.js" defer></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

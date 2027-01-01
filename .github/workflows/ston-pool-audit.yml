@@ -12,10 +12,17 @@ permissions:
 
 jobs:
   audit:
+    if: github.event.repository.private == false || github.event_name == 'workflow_dispatch'
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     env:
       POOL: EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX
     steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check expected pool values
+        run: node tools/check.mjs pool
       - name: Query STON pool API and contract
         shell: bash
         run: |
@@ -37,6 +44,7 @@ jobs:
           echo '=== STON API POOL ==='
           jq . audit/ston-pool.json
           echo '=== DIRECT get_pool_data ==='
+          jq -e '.exit_code == 0 and (.stack | length > 0)' audit/get-pool-data.json
           jq . audit/get-pool-data.json
 
       - name: Upload pool audit

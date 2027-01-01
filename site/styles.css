@@ -192,3 +192,17 @@ footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted)
   .contract-actions .button { width: 100%; }
   .cta { margin-block: 34px; padding: 26px; }
 }
+
+.market-context { margin-top: 16px; }
+.market-context strong { font-size: 19px; line-height: 1.4; }
+.market-note a { color: var(--blue-dark); text-decoration: underline; }
+.live-status .pulse { flex: 0 0 8px; }
+.live-status b { font-weight: 500; }
+@media (max-width: 560px) {
+  .hero::before { width: min(94%, 320px); }
+  .nav .button-small { padding-inline: 9px; }
+  .token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .token-grid > div { padding: 10px; }
+  .token-grid strong { font-size: 14px; overflow-wrap: anywhere; }
+  .hero, .about-layout, .contract-layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,56 +1,47 @@
-# BlueCoin (BLUEX) — Verification Evidence
+# BlueCoin (BLUEX) on TON
 
-Last reviewed: 2026-10-17. This document compiles links and **historical** findings; it is not a claim that every on-chain value was independently rechecked on this date.
+**Checked 2 January 2027, Tehran time (1 January UTC).** These observations describe the responses at inspection time. They are project checks, with no independent security audit or endorsement implied. Open the sources for fresh values.
 
-## 1. Token identity
+## Contract identity
 
-| Field | Value |
+| Field | Observation |
 | --- | --- |
-| Name | BlueCoin |
-| Symbol | BLUEX |
-| Blockchain | TON mainnet |
-| Jetton master | `EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ` |
-| Decimals | 9 |
-| Supply at finalization | 100,000,000 BLUEX |
-| Official image | [Direct PNG](https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png) |
+| Master | [EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ](https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) |
+| Raw master | `0:947208b54f4cd23af44820ce2e723f37188db1a93c6b2e1680970687f2d3b0f6` |
+| Name, symbol, decimals | BlueCoin, BLUEX, 9 |
+| Issued supply | 100,000,000 BLUEX (100000000000000000 indivisible units) |
+| Master getters | Exit code 0, mintable false, administrator null, next administrator null |
+| [TonAPI record](https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) | 3 holders, verification `none` |
+| [Original PNG](https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png) | File SHA-256 `54144bf546ffb198d575bf86dddc12ded80ce6378941c876a24beba3e1019190` |
 
-Independent inspection entry point: [Tonviewer — Jetton master](https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ).
+Read [get_jetton_data](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data) and [get_next_admin_address](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_next_admin_address) directly. These checks cover published contract behavior. The TON master source is absent here. Solidity files in this repository concern a separate BSC testnet prototype.
 
-## 2. Contract-control and supply evidence
+### Index discrepancy
 
-The project published a [post-revocation on-chain audit snapshot](AUDIT.md) on **2026-09-13**. It records:
+[TON Center v3](https://toncenter.com/api/v3/jetton/masters?address=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) showed an administrator and minting enabled at logical time `103273006000007`. [The account itself](https://toncenter.com/api/v2/getAddressInformation?address=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) had a later transaction at `103276992000014`. The legacy getTokenData endpoint returned HTTP 409. This is consistent with a stale index entry. The newer master getters and TonAPI both report minting disabled. Recheck before relying on any indexed data.
 
-- `get_jetton_data` reported mintability `0` and no administrator;
-- `get_next_admin_address` returned no next administrator;
-- TONAPI reported `mintable: false`;
-- final human-readable supply: 100,000,000 BLUEX at 9 decimals.
+## Liquidity and concentration
 
-See the [GitHub Actions on-chain audit workflow](.github/workflows/bluex-audit.yml) and its [recorded runs](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/workflows/bluex-audit.yml) for reproducible evidence. **The workflow and AUDIT.md are project-maintained technical checks, not a third-party security audit or formal verification by Tonkeeper.** Recheck current blockchain state before relying on these historical findings.
+| Source | Observation |
+| --- | --- |
+| [STON.fi V2 pool](https://api.ston.fi/v1/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX) | 5.000000027 GRAM and 6,960.185222757 BLUEX, approximately $7.03 total. Tag `pool:liquidity:no`. |
+| [STON.fi asset](https://api.ston.fi/v1/assets/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) | Community asset, blacklisted false, tagged `no_liquidity`. |
+| [TonAPI rates](https://tonapi.io/v2/rates?tokens=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ&currencies=usd,ton) | Both USD and TON fields returned 0. No positive indexed quote. |
+| [Holder balances](https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/holders?limit=10&offset=0) | 99,993,012.190930544 BLUEX at one address, 6,960.212846604 at a DEX address, 27.596222852 at a third address. Sum equals the reported supply. |
 
-## 3. Market and liquidity
+The pool is very shallow. Its reserve ratio alone does not establish a realizable price for large orders. Addresses can be contracts and do not establish the number of people using BLUEX. [TonAPI rates documentation](https://docs.tonapi.io/tonapi/rest-api/rates) discusses reserve and holder checks. Its troubleshooting guidance is separate from listing approval.
 
-There is a documented [STON.fi V2 pool](https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX) with pool address:
+## Tonkeeper review history
 
-`EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX`
+- [Submission 6222](https://github.com/tonkeeper/ton-assets/pull/6222) closed without merge on 16 September 2026. A maintainer noted that the team may decline without providing specific reasons.
+- [Submission 6529](https://github.com/tonkeeper/ton-assets/pull/6529) closed without merge on 19 October 2026. No detailed reviewer feedback was present.
+- At inspection, the master was absent from [the generated registry](https://github.com/tonkeeper/ton-assets/blob/main/jettons.json). The direct PNG and project site returned 404 during the initial anonymous checks. This finding does not establish why earlier submissions closed.
 
-The [pool snapshot](STON-POOL-AUDIT.md) from **2026-09-13** reported approximately **$16.89 in total liquidity**; this is extremely shallow liquidity and **not evidence of a mature or stable market**. Historical reserves and ratios must not be presented as current prices or current market conditions. The [pool audit workflow](.github/workflows/ston-pool-audit.yml) can be manually rerun.
+## Before requesting another review
 
-## 4. Public infrastructure and ecosystem
+1. Keep the master image URL stable. Its path includes the original spelling `BULECOIN-GRAM`, the `main` branch and lowercase `bluecoin-logo.png`. A renamed repository, branch or file can break that URL.
+2. Run `node tools/check.mjs master pool public` after Pages deploys. Confirm the direct PNG and site load without sign-in, and check links to the project's current channels manually.
+3. Document genuine usage, current holder concentration and liquidity transparently. Exclude unverifiable integrations, draft features and unavailable links. The [distribution plan](TOKENOMICS.md) is a draft. No miner, claims, guaranteed conversion or redemptions are active through the website.
+4. Only submit material changes, using the current [ton-assets instructions](https://github.com/tonkeeper/ton-assets#how-to-create-a-pull-request). Recheck the latest upstream files for duplicates. The local [candidate YAML](verification/BLUEX.yaml) is a draft for `jettons/BLUEX.yaml`. Keep generated files untouched. Registry review is free and discretionary.
 
-- [Official website source](site/) and [public website](https://hazhanhasani.github.io/BULECOIN-GRAM/).
-- [BlueCoin Telegram channel](https://t.me/bluecoinx).
-- [BlueTap Telegram Mini App source](https://github.com/hazhanhasani/blueTap): React/Vite frontend, Cloudflare Worker backend, D1, Telegram-signed `initData` verification, server-side gameplay rate limiting and TON Connect wallet UI.
-- [BlueTap bot](https://t.me/bluecoinxbot).
-- [BlueTap deployment documentation](https://github.com/hazhanhasani/blueTap/blob/main/docs/SETUP_FA.md) describes a Worker-hosted Mini App. Deployment documentation is not proof of current uptime.
-
-**BlueTap currently awards off-chain Blue Points, not on-chain BLUEX.** The actual token claim path is disabled until safe treasury custody, wallet ownership proofs, anti-abuse and capped season allocations are implemented. There is no guaranteed redemption rate.
-
-[Tokenomics](TOKENOMICS.md) is a **draft**, not a finalized token distribution commitment.
-
-## 5. Verification / review transparency
-
-- Previous asset-list submission: [tonkeeper/ton-assets PR #6222](https://github.com/tonkeeper/ton-assets/pull/6222), closed without merge on **2026-09-16**.
-- The maintainer stated that verification may be declined without further explanation. This is acknowledged and respected.
-- **BLUEX has not been verified by Tonkeeper based on that PR.** The existence of metadata, a pool, or a submitted PR does not imply approval, investment safety or endorsement.
-
-The project requests only an accurate, independently inspectable identity listing and welcomes corrections. No payment or preferential treatment is requested.
+Earlier records are available in [September master checks](AUDIT.md) and [September pool checks](STON-POOL-AUDIT.md).
