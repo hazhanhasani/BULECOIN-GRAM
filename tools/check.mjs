@@ -102,11 +102,13 @@ async function checkPublic() {
   const publicLogo = await request(logo);
   assert.match(publicLogo.headers.get("content-type") ?? "", /^image\/png/i);
   assert.ok(Buffer.from(await publicLogo.arrayBuffer()).equals(read("bluecoin-logo.png")), "Public PNG differs");
-  const html = await (await request(site)).text();
+  const version = "?v=" + createHash("sha256").update(read("site/index.html")).digest("hex").slice(0, 16);
+  const html = await (await request(site + version)).text();
+  assert.ok(html === read("site/index.html").toString(), "Public HTML differs from this revision");
   assert.ok(html.includes(MASTER) && html.includes(POOL) && html.includes("ton-assets/pull/6529"));
   assert.doesNotMatch(html, /verification under review/i);
   for (const file of ["market.mjs", "app.js", "styles.css", "bluecoin-logo.png"]) {
-    const response = await request(site + file);
+    const response = await request(site + file + version);
     if (file.endsWith("js")) assert.match(response.headers.get("content-type") ?? "", /javascript/);
     assert.ok(Buffer.from(await response.arrayBuffer()).equals(read("site/" + file)), file + " differs");
   }

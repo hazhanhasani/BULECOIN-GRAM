@@ -1,181 +1,167 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Check the BlueCoin (BLUEX) master contract, supply, pool reserves and Tonkeeper review history on TON.">
-  <meta property="og:title" content="BlueCoin (BLUEX) — Fixed Supply on TON">
-  <meta property="og:description" content="Check the BLUEX address, supply and market data before using this TON community token.">
+  <meta name="theme-color" content="#050c1b">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.ston.fi https://tonapi.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Check the BlueCoin (BLUEX) jetton master on TON, compare addresses privately, inspect STON.fi reserves and read the Tonkeeper submission history.">
+  <meta property="og:title" content="BlueCoin (BLUEX) · TON mainnet">
+  <meta property="og:description" content="Explore the BLUEX contract, supply, holder distribution and market data.">
   <meta property="og:image" content="https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png">
   <meta property="og:type" content="website">
-  <title>BlueCoin (BLUEX) — TON</title>
+  <meta property="og:url" content="https://hazhanhasani.github.io/BULECOIN-GRAM/">
+  <title>BlueCoin (BLUEX) · TON mainnet</title>
+  <link rel="canonical" href="https://hazhanhasani.github.io/BULECOIN-GRAM/">
   <link rel="icon" href="./bluecoin-logo.png">
   <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
 </head>
-<body>
-  <header class="nav-wrap">
-    <nav class="nav container" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="BlueCoin home">
-        <img src="./bluecoin-logo.png" alt="BlueCoin logo">
-        <span>BlueCoin <b>BLUEX</b></span>
-      </a>
-      <div class="nav-links">
-        <a href="#market">Market</a>
-        <a href="#security">Security</a>
-        <a href="#contract">Contract</a>
-        <a href="#about">About</a>
+<body id="top">
+  <a class="skip" href="#main" data-fa="رفتن به محتوا">Skip to content</a>
+  <header>
+    <nav class="wrap" aria-label="BlueCoin">
+      <a class="brand" dir="ltr" href="#top"><img src="./bluecoin-logo.png" width="36" height="36" alt="">BlueCoin</a>
+      <div class="menu">
+        <a href="#contract" data-fa="قرارداد">Contract</a>
+        <a href="#market" data-fa="بازار">Market</a>
+        <a href="#about" data-fa="توزیع توکن">Distribution</a>
+        <a href="#security" data-fa="بررسی‌ها">Reviews</a>
       </div>
-      <a class="button button-small" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">View pool</a>
+      <div class="tools">
+        <button id="language" type="button" lang="fa" hidden>فارسی</button>
+        <a class="github" href="https://github.com/hazhanhasani/BULECOIN-GRAM" dir="ltr">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </nav>
   </header>
-
-  <main id="top">
-    <section class="hero container">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span> TON Mainnet · Fixed supply</div>
-        <h1>BlueCoin on TON</h1>
-        <p class="lead">BLUEX is a community token with a supply cap of 100 million. Check the original contract and the depth of its market before exchanging any tokens.</p>
-        <div class="hero-actions">
-          <a class="button" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">Open STON.fi pool</a>
-          <a class="button button-secondary" href="https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ" target="_blank" rel="noopener">View on Tonviewer</a>
-          <a class="button button-secondary" href="https://t.me/bluecoinx" target="_blank" rel="noopener">Join Telegram</a>
-        </div>
-        <div class="verification-note">
-          <span class="status-pill">Tonkeeper submissions closed</span>
-          <a href="https://github.com/tonkeeper/ton-assets/pull/6222" target="_blank" rel="noopener">Review #6222 ↗</a>
-          <a href="https://github.com/tonkeeper/ton-assets/pull/6529" target="_blank" rel="noopener">Review #6529 ↗</a>
-        </div>
-      </div>
-
-      <aside class="token-card" aria-label="BlueCoin token summary">
-        <div class="token-logo-wrap"><img src="./bluecoin-logo.png" alt=""></div>
-        <div>
-          <span class="muted">BlueCoin</span>
-          <div class="ticker">BLUEX</div>
-        </div>
-        <div class="token-grid">
-          <div><span>Supply cap</span><strong>100,000,000</strong></div>
-          <div><span>Decimals</span><strong>9</strong></div>
-          <div><span>Mintable</span><strong class="good">No</strong></div>
-          <div><span>Admin</span><strong class="good">Revoked</strong></div>
-        </div>
-      </aside>
-    </section>
-
-    <section id="market" class="section soft-section">
-      <div class="container">
-        <div class="section-heading">
-          <div><span class="kicker">Market data</span><h2>BLUEX / GRAM on STON.fi</h2></div>
-          <div id="liveStatus" class="live-status" role="status"><span class="pulse"></span><b id="poolTime">Checking STON.fi…</b></div>
-        </div>
-        <div class="metric-grid">
-          <article class="metric-card">
-            <span>Reserve ratio</span>
-            <strong id="priceGram">—</strong>
-            <small>GRAM per BLUEX</small>
-          </article>
-          <article class="metric-card">
-            <span>Inverse ratio</span>
-            <strong id="poolRatio">—</strong>
-            <small>BLUEX per GRAM</small>
-          </article>
-          <article class="metric-card">
-            <span>GRAM reserve</span>
-            <strong id="gramReserve">—</strong>
-            <small>GRAM</small>
-          </article>
-          <article class="metric-card">
-            <span>BLUEX reserve</span>
-            <strong id="bluexReserve">—</strong>
-            <small>BLUEX</small>
-          </article>
-        </div>
-        <div class="metric-grid market-context">
-          <article class="metric-card"><span>Pool liquidity</span><strong id="poolUsd">—</strong><small>STON.fi estimate</small></article>
-          <article class="metric-card"><span>Liquidity status</span><strong id="poolRisk">—</strong><small>STON.fi pool</small></article>
-          <article class="metric-card"><span>Holder addresses</span><strong id="holders">—</strong><small>Includes DEX contracts</small></article>
-          <article class="metric-card"><span>Indexed USD price</span><strong id="usdRate">—</strong><small>TonAPI per BLUEX</small></article>
-        </div>
-        <p class="market-note">A reserve ratio describes the current pool. Even a small swap may receive a very different rate. “No quote” means TonAPI returned zero. A dash means data could not be confirmed. Always check the amount you would receive before signing.</p>
-        <p class="market-note">Sources refresh every minute.
-          <a href="https://api.ston.fi/v1/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX">Pool data</a> ·
-          <a href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ">Token data</a> ·
-          <a href="https://tonapi.io/v2/rates?tokens=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ&amp;currencies=usd,ton">Indexed rate</a>
-        </p>
-        <noscript>Live data requires JavaScript. You can open the data sources above directly.</noscript>
-      </div>
-    </section>
-
-    <section id="security" class="section container">
-      <div class="section-heading simple"><div><span class="kicker">Contract checks · 2 January 2027 (Tehran)</span><h2>What the contract reports</h2></div></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="icon">100M</div><h3>Issued supply</h3><p>The contract reported 100,000,000 BLUEX with nine decimals.</p></article>
-        <article class="feature-card"><div class="icon">✓</div><h3>Minting disabled</h3><p>The master reported minting disabled. A GPU cannot create more BLUEX.</p></article>
-        <article class="feature-card"><div class="icon">∅</div><h3>Ownership revoked</h3><p>The contract returned no active or pending administrator.</p></article>
-        <article class="feature-card"><div class="icon">↗</div><h3>Review history</h3><p>Both previous requests closed without a merge. TonAPI reported no verification on the date shown above.</p></article>
-      </div>
-      <div class="proof-row">
-        <a href="https://github.com/hazhanhasani/BULECOIN-GRAM/blob/main/VERIFICATION-EVIDENCE.md" target="_blank" rel="noopener">Read the project checks ↗</a>
-        <a href="https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data" target="_blank" rel="noopener">Check the contract response ↗</a>
-      </div>
-    </section>
-
-    <section id="contract" class="section soft-section">
-      <div class="container contract-layout">
-        <div>
-          <span class="kicker">Official contract</span>
-          <h2>Always verify the Jetton Master.</h2>
-          <p>Use this address to identify the official BlueCoin (BLUEX) token on TON. Do not rely on the token name or ticker alone.</p>
-        </div>
-        <div class="contract-card">
-          <div class="address-label">Jetton Master</div>
-          <code id="contractAddress">EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ</code>
-          <div class="contract-actions">
-            <button id="copyContract" class="button button-secondary" type="button">Copy address</button>
-            <a class="button button-secondary" href="https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ" target="_blank" rel="noopener">Explorer</a>
+  <main id="main">
+    <section class="intro">
+      <div class="wrap lead">
+        <div class="hero">
+          <div class="network" dir="ltr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><path d="M4 4h16q2 0 1 2L13 20q-1 1.7-2 0L3 6Q2 4 4 4ZM12 4v17"/></svg>
+            TON MAINNET
           </div>
-          <dl>
-            <div><dt>Network</dt><dd>TON Mainnet</dd></div>
-            <div><dt>Symbol</dt><dd>BLUEX</dd></div>
-            <div><dt>Decimals</dt><dd>9</dd></div>
-            <div><dt>Pool</dt><dd>STON.fi V2</dd></div>
+          <h1 dir="ltr">Blue<span>Coin</span></h1>
+          <p data-fa="بلوکوین (BLUEX) یک توکن روی شبکهٔ TON است. آدرس قرارداد را تطبیق دهید و موجودی استخر و توزیع توکن‌ها را بررسی کنید.">BLUEX is a community jetton on TON. Check the master address, explore the pool and see how tokens are distributed.</p>
+          <div class="address-block">
+            <div class="label" data-fa="آدرس قرارداد اصلی توکن">Jetton master address</div>
+            <code dir="ltr" id="contractAddress">EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ</code>
+          </div>
+          <div class="actions">
+            <button type="button" id="copyContract" class="primary" hidden>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5q-2 0-2 2v9q0 2 2 2"/></svg>
+              <span id="copyLabel" role="status">Copy address</span>
+            </button>
+            <a class="secondary" href="https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ"><span data-fa="نمایش در Tonviewer">View on Tonviewer</span> <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="orbit" aria-hidden="true">
+          <div class="ring outer"></div><div class="ring middle"></div><div class="ring inner"></div>
+          <div class="track"></div>
+          <img src="./bluecoin-logo.png" width="1254" height="1254" fetchpriority="high" alt="">
+          <div class="tag" dir="ltr">BLUEX</div>
+        </div>
+      </div>
+      <dl class="wrap facts">
+        <div><dt data-fa="تعداد توکن‌های صادرشده">Issued supply</dt><dd dir="ltr">100,000,000 <small>BLUEX</small></dd></div>
+        <div><dt data-fa="تعداد اعشار">Decimals</dt><dd>9</dd></div>
+        <div><dt data-fa="صدور توکن جدید">Minting</dt><dd data-fa="غیرفعال">Disabled</dd></div>
+        <div><dt data-fa="مدیر قرارداد">Administrator</dt><dd data-fa="ندارد">None</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap check" id="contract">
+      <div>
+        <div class="label" data-fa="بررسی محلی">Local check</div>
+        <h2 data-fa="آدرس را تطبیق دهید">Check an address</h2>
+        <p data-fa="فقط آدرس عمومی قرارداد اصلی توکن را وارد کنید. مقایسه در مرورگر شما انجام می‌شود. هیچ عبارت بازیابی وارد نکنید.">Paste a public jetton master address. The comparison stays in your browser. Never paste a recovery phrase.</p>
+      </div>
+      <div class="checker">
+        <label for="addressInput" data-fa="آدرس قرارداد برای مقایسه با BLUEX">Address to compare with BLUEX</label>
+        <input id="addressInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr" placeholder="EQ…   /   UQ…   /   0:…" disabled>
+        <p id="match" role="status" aria-live="polite"></p>
+        <noscript>Enable JavaScript for local comparison and market updates. You can also compare the address above by hand and use the source links below.</noscript>
+      </div>
+    </section>
+
+    <section id="market">
+      <div class="wrap">
+        <div class="heading">
+          <div>
+            <div class="label" data-fa="بازار در STON.fi">STON.fi market</div>
+            <h2 dir="ltr">BLUEX <span>/</span> GRAM</h2>
+          </div>
+          <div id="liveStatus"><span id="poolTime" data-fa="در حال دریافت داده…">Fetching pool data…</span></div>
+        </div>
+        <div class="market-grid">
+          <div class="ratios">
+            <h3 data-fa="نسبت ذخایر استخر">Pool reserve ratio</h3>
+            <strong dir="ltr"><span id="priceGram">—</span> <small>GRAM</small></strong>
+            <p data-fa="به ازای هر BLUEX">per BLUEX</p>
+            <div dir="ltr">1 GRAM ≈ <b id="poolRatio">—</b> BLUEX</div>
+            <a href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" class="out" data-fa="مشاهدهٔ استخر در STON.fi">View pool on STON.fi</a>
+          </div>
+          <dl class="metrics">
+            <div><dt data-fa="ذخیرهٔ GRAM">GRAM reserve</dt><dd dir="ltr" id="gramReserve">—</dd></div>
+            <div><dt data-fa="ذخیرهٔ BLUEX">BLUEX reserve</dt><dd dir="ltr" id="bluexReserve">—</dd></div>
+            <div><dt data-fa="نقدینگی تخمینی استخر">Estimated pool liquidity</dt><dd dir="ltr" id="poolUsd">—</dd></div>
+            <div><dt data-fa="قیمت دلاری هر BLUEX از TonAPI">USD per BLUEX · TonAPI</dt><dd dir="auto" id="usdRate">—</dd></div>
+            <div><dt data-fa="آدرس‌های دارنده، شامل قراردادها">Holder addresses, including contracts</dt><dd id="holders">—</dd></div>
           </dl>
         </div>
-      </div>
-    </section>
-
-    <section id="about" class="section container about-layout">
-      <div>
-        <span class="kicker">About BlueCoin</span>
-        <h2>Token distribution</h2>
-      </div>
-      <div class="about-copy">
-        <p>On 2 January 2027 (Tehran), one address held about 99.993% of BLUEX. One of the three reported holders was a DEX contract. This concentration and the small pool can make it difficult to sell.</p>
-        <p>Allocation plans are drafts. No GPU reward or claim program is live through this site. This site never requests a recovery phrase, wallet connection or activation payment.</p>
-        <div class="link-list">
-          <a href="https://t.me/bluecoinx" target="_blank" rel="noopener">Official Telegram <span>↗</span></a>
-          <a href="https://github.com/hazhanhasani/BULECOIN-GRAM" target="_blank" rel="noopener">Project repository <span>↗</span></a>
-          <a href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/holders?limit=10&amp;offset=0" target="_blank" rel="noopener">Holder balances <span>↗</span></a>
-          <a href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">STON.fi pool <span>↗</span></a>
+        <aside>
+          <strong id="poolRisk" data-fa="ریسک نقدینگی">Liquidity risk</strong>
+          <p data-fa="نسبت ذخایر نرخ قطعی معامله نیست. حتی معاملهٔ کوچک می‌تواند قیمت را تغییر دهد. اگر TonAPI عدد صفر برگرداند، «بدون قیمت» می‌بینید. خط تیره یعنی داده تأیید نشد.">Even a small swap can move the price away from the pool ratio. “No quote” means TonAPI returned zero. A dash means the data could not be confirmed.</p>
+        </aside>
+        <div class="sources">
+          <span data-fa="به‌روزرسانی هر ۶۰ ثانیه">Refreshes every 60 seconds</span>
+          <a class="out" href="https://api.ston.fi/v1/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" data-fa="ذخایر استخر">Reserves</a>
+          <a class="out" href="https://tonapi.io/v2/rates?tokens=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ&amp;currencies=usd,ton" data-fa="قیمت ثبت‌شده">Indexed price</a>
+          <a class="out" href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ" data-fa="اطلاعات توکن">Jetton data</a>
         </div>
       </div>
     </section>
 
-    <section class="section container cta">
-      <div><span class="kicker">BLUEX on TON</span><h2>Check the token address</h2><p>Check the official contract address before interacting with any token or pool.</p></div>
-      <a class="button" href="https://app.ston.fi/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" target="_blank" rel="noopener">Open official pool</a>
+    <section id="about" class="wrap split">
+      <div>
+        <div class="label" data-fa="توزیع توکن در ۲ ژانویهٔ ۲۰۲۷ به وقت تهران">Distribution · 2 Jan 2027, Tehran</div>
+        <h2 data-fa="تمرکز موجودی">Holder concentration</h2>
+      </div>
+      <div>
+        <h3 class="big" dir="ltr">99.993%</h3>
+        <p data-fa="در زمان بررسی، تقریباً این سهم از توکن‌ها در یک آدرس بود. از سه آدرس دارنده، یکی قرارداد صرافی بود. این تمرکز و نقدینگی کم می‌تواند فروش را دشوار کند.">One address held approximately this share of the supply. One of the three holders was an exchange contract. This concentration and the shallow pool can make selling difficult.</p>
+        <a class="out" href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/holders?limit=10&amp;offset=0" data-fa="بررسی موجودی دارندگان">Inspect holder balances</a>
+      </div>
+    </section>
+    <section id="security" class="wrap split">
+      <div>
+        <div class="label" data-fa="شفافیت">Transparency</div>
+        <h2 data-fa="سوابق بررسی">Review history</h2>
+      </div>
+      <div class="reviews">
+        <h3 data-fa="فهرست دارایی‌های Tonkeeper">Tonkeeper asset registry</h3>
+        <p data-fa="در بررسی ۲ ژانویهٔ ۲۰۲۷ به وقت تهران، TonAPI وضعیت تأیید را «none» گزارش کرد. دو درخواست قبلی بدون ادغام بسته شدند.">On 2 January 2027 in Tehran, TonAPI reported a verification status of “none”. The two previous requests closed without a merge.</p>
+        <div class="sources">
+          <a class="out" href="https://github.com/tonkeeper/ton-assets/pull/6222" dir="ltr">#6222</a>
+          <a class="out" href="https://github.com/tonkeeper/ton-assets/pull/6529" dir="ltr">#6529</a>
+        </div>
+        <h3 data-fa="بررسی قرارداد توسط پروژه">Project contract checks</h3>
+        <p data-fa="قرارداد اصلی در همان تاریخ، صدور غیرفعال و نبود مدیر فعلی و بعدی را گزارش کرد. دامنهٔ بررسی و اختلاف با داده‌های قدیمی‌تر در گزارش آمده است.">On the same date, the master reported minting disabled and no active or pending administrator. The report explains the scope of these checks and a discrepancy in older indexed data.</p>
+        <div class="sources">
+          <a class="out" href="https://github.com/hazhanhasani/BULECOIN-GRAM/blob/main/VERIFICATION-EVIDENCE.md" data-fa="گزارش پروژه">Project report</a>
+          <a class="out" href="https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data" data-fa="پاسخ قرارداد">Contract response</a>
+        </div>
+      </div>
     </section>
   </main>
-
   <footer>
-    <div class="container footer-row">
-      <div class="brand footer-brand"><img src="./bluecoin-logo.png" alt=""><span>BlueCoin <b>BLUEX</b></span></div>
-      <p>BlueCoin is an experimental digital asset. Nothing on this website is financial advice.</p>
-      <span>© <span id="year"></span> BlueCoin</span>
+    <div class="wrap">
+      <a class="brand" dir="ltr" href="#top"><img src="./bluecoin-logo.png" width="32" height="32" alt="">BlueCoin</a>
+      <p data-fa="این سایت فقط برای مشاهده است. هیچ طرح استخراج یا دریافت پاداشی فعال نیست. اینجا به اتصال کیف پول، عبارت بازیابی یا پرداخت نیازی ندارید.">This site is read-only. No mining or rewards program is active here. It never needs a wallet connection, recovery phrase or payment.</p>
+      <a href="#top" data-fa="بازگشت به بالا ↑">Back to top ↑</a>
     </div>
   </footer>
-
-  <script type="module" src="./app.js"></script>
 </body>
 </html>

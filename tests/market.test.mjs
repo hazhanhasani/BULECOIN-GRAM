@@ -84,3 +84,27 @@ test('pool getter and index must agree in indivisible units',()=>{
   locked.stack[0].value='-0x1';
   assert.throws(()=>comparePool({pool},locked));
 });
+
+import { matchesMaster, NON_BOUNCEABLE, RAW } from '../site/market.mjs';
+
+test('compare the full mainnet master locally with exact friendly and raw forms', () => {
+  for (const value of [MASTER, NON_BOUNCEABLE, RAW, RAW.toUpperCase(), ' ' + MASTER + ' '])
+    assert.equal(matchesMaster(value), true);
+  for (const value of [MASTER.toLowerCase(), POOL, MASTER.slice(0,-1), MASTER+'x',
+    MASTER.replace('EQ','kQ'), NON_BOUNCEABLE.replace('UQ','0Q'), RAW.replace('0:', '-1:'),
+    RAW.slice(0,-1)+'7', MASTER.replace('8','\u200b8'), '', null, undefined])
+    assert.equal(matchesMaster(value), false);
+  for (const friendly of [MASTER, NON_BOUNCEABLE]) {
+    const bytes = Buffer.from(friendly,'base64url');
+    assert.equal('0:' + bytes.subarray(2,34).toString('hex'), RAW);
+  }
+});
+
+test('website navigation, translation and identity anchors are unambiguous', () => {
+  const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), m => m[1]);
+  assert.equal(ids.length, new Set(ids).size);
+  for (const [,anchor] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(anchor));
+  assert.ok((html.match(/data-fa=/g) || []).length > 40);
+  assert.doesNotMatch(html,/<form\b|<iframe\b|http:\/\/|\bBNB\b|\bBSC\b/i);
+  assert.doesNotMatch(html, /data-fa="[^"]*">[^<]*<[^/]/);
+});

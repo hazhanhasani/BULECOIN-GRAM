@@ -1,4 +1,4 @@
-import { MASTER, POOL, parsePool, parseJetton, parseRates } from "./market.mjs";
+import { MASTER, POOL, parsePool, parseJetton, parseRates, matchesMaster } from "./market.mjs";
 
 const el = id => document.getElementById(id);
 const show = (id, value) => { el(id).textContent = value; };
@@ -18,13 +18,42 @@ async function get(url) {
   }
 }
 
-function renderPool(result) {
+let persian = false;
+let snapshot = null;
+const tr = (en, fa) => persian ? fa : en;
+const labels = Array.from(document.querySelectorAll("[data-fa]"), node => [node, node.textContent]);
+const copyText = () => tr("Copy address", "کپی آدرس");
+
+function compare() {
+  const value = el("addressInput").value.trim();
+  const state = !value ? "empty" : matchesMaster(value) ? "match" : "different";
+  el("match").dataset.state = state;
+  show("match", {
+    empty: tr("Accepts EQ, UQ and raw TON addresses.", "قالب‌های EQ، UQ و آدرس خام TON پذیرفته می‌شوند."),
+    match: tr("This address matches the BLUEX master.", "این آدرس با قرارداد اصلی BLUEX یکسان است."),
+    different: tr("No match. Check the full master address.", "آدرس مطابقت ندارد. آدرس کامل قرارداد اصلی را بررسی کنید.")
+  }[state]);
+}
+
+function setLanguage(fa) {
+  persian = fa;
+  document.documentElement.lang = tr("en", "fa");
+  document.documentElement.dir = tr("ltr", "rtl");
+  for (const [node, en] of labels) node.textContent = tr(en, node.dataset.fa);
+  el("language").lang = tr("fa", "en");
+  show("language", tr("فارسی", "English"));
+  show("copyLabel", copyText());
+  compare();
+  if (snapshot) render(snapshot);
+}
+
+function renderPool(result, time) {
   const ok = result.status === "fulfilled";
   el("liveStatus").classList.toggle("is-live", ok);
   if (!ok) {
     for (const id of ["priceGram", "poolRatio", "gramReserve", "bluexReserve", "poolUsd"]) show(id, "—");
-    show("poolRisk", "Pool data unavailable");
-    show("poolTime", "STON.fi unavailable");
+    show("poolRisk", tr("Pool data unavailable", "داده‌های استخر در دسترس نیست"));
+    show("poolTime", tr("STON.fi unavailable", "دسترسی به STON.fi برقرار نیست"));
     return;
   }
   const {gram, bluex, usd, shallow} = result.value;
@@ -33,38 +62,58 @@ function renderPool(result) {
   show("gramReserve", format(gram, 9));
   show("bluexReserve", format(bluex, 9));
   show("poolUsd", usd ? "$" + format(usd, 4) : "—");
-  show("poolRisk", shallow ? "STON.fi flags low liquidity" : "Check liquidity before trading");
-  show("poolTime", "Fetched " + new Date().toISOString().slice(11, 19) + " UTC");
+  show("poolRisk", shallow ?
+    tr("STON.fi flags low liquidity", "هشدار نقدینگی پایین در STON.fi") :
+    tr("Check liquidity before trading", "پیش از معامله نقدینگی را بررسی کنید"));
+  show("poolTime", tr("Fetched ", "دریافت در ") + time + " UTC");
 }
 
 // Schedule only after completion. Older slow responses cannot overwrite a newer refresh.
 async function refresh() {
-  const [pool, holders, price] = await Promise.allSettled([
+  const results = await Promise.allSettled([
     get("https://api.ston.fi/v1/pools/" + POOL).then(parsePool),
     get("https://tonapi.io/v2/jettons/" + MASTER).then(parseJetton),
     get("https://tonapi.io/v2/rates?tokens=" + MASTER + "&currencies=usd,ton").then(parseRates)
   ]);
-  renderPool(pool);
-  show("holders", holders.status === "fulfilled" ? holders.value.toLocaleString("en-US") : "—");
-  show("usdRate", price.status !== "fulfilled" ? "Unavailable" :
-    price.value === null ? "No quote" : "$" + format(price.value));
+  snapshot = { results, time: new Date().toISOString().slice(11, 19) };
+  render(snapshot);
   setTimeout(refresh, 60000);
 }
 
+function render({results: [pool, holders, price], time}) {
+  renderPool(pool, time);
+  show("holders", holders.status === "fulfilled" ? holders.value.toLocaleString("en-US") : "—");
+  show("usdRate", price.status !== "fulfilled" ? tr("Unavailable", "در دسترس نیست") :
+    price.value === null ? tr("No quote", "بدون قیمت") : "$" + format(price.value));
+}
+
+let resetCopy;
 el("copyContract").addEventListener("click", async () => {
-  const button = el("copyContract");
+  clearTimeout(resetCopy);
   const code = el("contractAddress");
-  try {
-    if (code.textContent.trim() !== MASTER) throw Error("Address mismatch");
-    await navigator.clipboard.writeText(MASTER);
-    button.textContent = "Copied";
-  } catch {
-    const selection = window.getSelection();
-    selection.selectAllChildren(code);
-    button.textContent = "Copy selection manually";
+  if (code.textContent.trim() !== MASTER) {
+    show("copyLabel", tr("Address mismatch", "مغایرت آدرس"));
+    return;
   }
-  setTimeout(() => { button.textContent = "Copy address"; }, 2200);
+  try {
+    await navigator.clipboard.writeText(MASTER);
+    show("copyLabel", tr("Copied", "کپی شد"));
+  } catch {
+    window.getSelection()?.selectAllChildren(code);
+    show("copyLabel", tr("Copy manually", "دستی کپی کنید"));
+  }
+  resetCopy = setTimeout(() => show("copyLabel", copyText()), 2200);
 });
 
-show("year", new Date().getFullYear());
+el("addressInput").addEventListener("input", compare);
+el("addressInput").disabled = false;
+el("language").addEventListener("click", () => {
+  setLanguage(!persian);
+  try { localStorage.setItem("bluex.language", document.documentElement.lang); } catch { /* Optional preference */ }
+});
+let language;
+try { language = localStorage.getItem("bluex.language"); } catch { /* Private browsing */ }
+setLanguage(language === "fa");
+el("language").hidden = false;
+el("copyContract").hidden = false;
 refresh();

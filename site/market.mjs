@@ -45,3 +45,12 @@ export function parseJetton(data) {
   }
   return data.holders_count;
 }
+
+// Both mainnet encodings refer to the same account. Compare the entire
+// string, including the checksum. Never accept a testnet flag or a prefix.
+export const NON_BOUNCEABLE = "UQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9tkM";
+export function matchesMaster(input) {
+  if (typeof input !== "string") return false;
+  const address = input.trim();
+  return address === MASTER || address === NON_BOUNCEABLE || address.toLowerCase() === RAW;
+}
