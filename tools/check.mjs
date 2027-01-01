@@ -1,5 +1,6 @@
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
 import { MASTER, POOL, parsePool, parseJetton, parseRates } from "../site/market.mjs";
@@ -16,6 +17,9 @@ export function verifyLocal() {
     assert.ok(identity.split("\n").includes(line), "Check registry field " + line);
   }
   const bytes = read("bluecoin-logo.png");
+  assert.equal(createHash("sha256").update(bytes).digest("hex"),
+    "54144bf546ffb198d575bf86dddc12ded80ce6378941c876a24beba3e1019190",
+    "Canonical image changed. Check the original master URL and project report.");
   assert.equal(bytes.subarray(0,8).toString("hex"), "89504e470d0a1a0a");
   assert.ok(bytes.equals(read("site/bluecoin-logo.png")), "The website logo differs from the metadata PNG");
   assert.ok(read("site/index.html").toString().includes('id="contractAddress">' + MASTER + '<'));
@@ -40,6 +44,20 @@ export function verifyContract(jetton, next) {
   assert.ok(Buffer.from(metadata.cell, "hex").includes(Buffer.from(logo)), "Check the master image URL");
   assert.equal(wallet.type, "cell");
   assert.ok(wallet.cell.length > 0);
+}
+
+// This deployment is a STON.fi V2 constant-product pool. The contract stack
+// stores reserves in base units. A concurrent swap can invalidate a snapshot.
+export function comparePool(indexed, direct) {
+  parsePool(indexed);
+  assert.equal(direct.exit_code, 0);
+  assert.equal(direct.stack[0].value, "0x0", "Pool locked");
+  for (const [position, key] of [[3, "reserve0"], [4, "reserve1"]]) {
+    const { type, value } = direct.stack[position];
+    assert.equal(type, "num");
+    assert.match(value, /^0x[0-9a-f]+$/i);
+    assert.equal(BigInt(value), BigInt(indexed.pool[key]), "Reserve changed or index lagged. Recheck both snapshots.");
+  }
 }
 
 async function request(url) {

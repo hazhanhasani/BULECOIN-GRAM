@@ -16,8 +16,12 @@ export function parsePool({pool}) {
   }
   const tokens = [pool.token0_address, pool.token1_address];
   if (!tokens.includes(MASTER) || !tokens.includes(NATIVE)) throw Error("Unexpected pair");
-  const values = [reserve(pool.reserve0), reserve(pool.reserve1)];
-  const usd = Number(pool.lp_total_supply_usd);
+  const raw = [pool.reserve0, pool.reserve1];
+  const values = raw.map(reserve);
+  if (BigInt(raw[tokens.indexOf(MASTER)]) > 100000000000000000n) throw Error("Pool exceeds supply");
+  const field = pool.lp_total_supply_usd;
+  const usd = typeof field === 'number' ? field :
+    typeof field === 'string' && /^(?:0|[1-9]\d*)(?:\.\d+)?$/.test(field) ? Number(field) : null;
   return {
     gram: values[tokens.indexOf(NATIVE)],
     bluex: values[tokens.indexOf(MASTER)],

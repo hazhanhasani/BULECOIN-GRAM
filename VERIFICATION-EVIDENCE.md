@@ -14,7 +14,7 @@
 | [TonAPI record](https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) | 3 holders, verification `none` |
 | [Original PNG](https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png) | File SHA-256 `54144bf546ffb198d575bf86dddc12ded80ce6378941c876a24beba3e1019190` |
 
-Read [get_jetton_data](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data) and [get_next_admin_address](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_next_admin_address) directly. These checks cover published contract behavior. The TON master source is absent here. Solidity files in this repository concern a separate BSC testnet prototype.
+Read [get_jetton_data](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data) and [get_next_admin_address](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_next_admin_address) directly. These checks cover published contract behavior. The project supports only the TON mainnet master identified above. Its source code is absent from this repository, so these checks cannot establish correctness of all paths in the deployed program.
 
 ### Index discrepancy
 

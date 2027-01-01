@@ -1,0 +1,53 @@
+name: BLUEX registry compatibility
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verification/BLUEX.yaml"
+      - ".github/workflows/registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check identity and artwork
+        run: node tools/check.mjs
+      - name: Get the reviewed upstream registry at the submission base
+        uses: actions/checkout@v6
+        with:
+          repository: tonkeeper/ton-assets
+          ref: c006fde3e64e30df6c8fe4a3a9f4105d763e908d
+          path: registry
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the upstream generator in a disposable checkout
+        working-directory: registry
+        run: |
+          set -euo pipefail
+          test ! -e jettons/BLUEX.yaml
+          cp ../verification/BLUEX.yaml jettons/BLUEX.yaml
+          python -m pip install -q -r requirements.txt
+          python generator.py
+          python - <<'PY'
+          import json, yaml
+          from pathlib import Path
+          from utlis import normalize_address
+          record = yaml.safe_load(Path('jettons/BLUEX.yaml').read_text())
+          master = normalize_address(record['address'], True)
+          assert normalize_address(master, False) == record['address']
+          record['address'] = master
+          assets = json.loads(Path('jettons.json').read_text())
+          matches = [token for token in assets if token['address'] == master]
+          assert matches == [record], 'Expected one exact BLUEX record in generated jettons.json'
+          print('Validated one BLUEX entry among', len(assets), 'jettons')
+          PY

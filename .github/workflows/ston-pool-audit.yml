@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/ston-pool-audit.yml'
+      - 'tools/check.mjs'
+      - 'site/market.mjs'
+      - 'verification/BLUEX.yaml'
   workflow_dispatch:
 
 permissions:
@@ -47,7 +50,18 @@ jobs:
           jq -e '.exit_code == 0 and (.stack | length > 0)' audit/get-pool-data.json
           jq . audit/get-pool-data.json
 
+      - name: Compare both reserves against the contract in base units
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { comparePool } from './tools/check.mjs';
+          const load = name => JSON.parse(readFileSync('audit/' + name + '.json', 'utf8'));
+          comparePool(load('ston-pool'), load('get-pool-data'));
+          console.log("Both reserves match on chain");
+          JS
+
       - name: Upload pool audit
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ston-pool-audit

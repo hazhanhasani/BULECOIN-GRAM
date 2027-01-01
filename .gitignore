@@ -1,8 +1,11 @@
-# Local Foundry builds and uncommitted dependencies
-out/
-cache/
-broadcast/
-lib/
 .env
 .env.*
 !.env.example
+node_modules/
+*.log
+__pycache__/
+.venv/
+.DS_Store
+/registry/
+/audit/
+/test-results/

@@ -61,3 +61,26 @@ test('success status alone cannot validate a modified contract', () => {
   assert.throws(()=>verifyContract(jetton,{...next,stack:[{type:'slice'}]}));
   assert.throws(()=>verifyContract({...jetton,exit_code:1},next));
 });
+
+test('market data rejects malformed and excessive values without inventing a USD amount', () => {
+  for (const invalid of [true,'5e4',[],0,'0x40',' 7 ',null, '-1']) {
+    assert.equal(parsePool({pool:{...pool,lp_total_supply_usd:invalid}}).usd,null);
+  }
+  assert.throws(()=>parsePool({pool:{...pool,reserve1:'100000000000000001'}}));
+});
+
+import {comparePool} from '../tools/check.mjs';
+
+test('pool getter and index must agree in indivisible units',()=>{
+  const direct={exit_code:0,stack:[{value:'0x0'},null,null,
+    {type:'num',value:'0x12a05f21b'}, {type:'num',value:'0x6548b5e2665'}]};
+  comparePool({pool},direct);
+  for (const key of ['reserve0','reserve1']) {
+    assert.throws(()=>comparePool({pool:{...pool,[key]:String(BigInt(pool[key])+1n)}},direct));
+  }
+  assert.throws(()=>comparePool({pool},{...direct,exit_code:1}));
+  assert.throws(()=>comparePool({pool},{exit_code:0,stack:[]}));
+  const locked=structuredClone(direct);
+  locked.stack[0].value='-0x1';
+  assert.throws(()=>comparePool({pool},locked));
+});
