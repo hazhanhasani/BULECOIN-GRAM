@@ -22,7 +22,7 @@ TOKEN = {
         "symbol": "BLUEX", "decimals": "9",
         "address": "0:947208b54f4cd23af44820ce2e723f37188db1a93c6b2e1680970687f2d3b0f6",
     },
-    "mintable": False, "total_supply": "100000000000000000", "holders_count": 3,
+    "verification": "none", "mintable": False, "total_supply": "100000000000000000", "holders_count": 3,
 }
 FIXTURES = {
     "https://api.ston.fi/v1/pools/" + POOL: {"pool": POOL_DATA},
@@ -61,6 +61,7 @@ def test_site(browser):
     page.goto(BASE)
     page.get_by_text("No quote", exact=True).wait_for()
     assert page.locator("#holders").inner_text() == "3"
+    assert page.locator("#indexVerification").get_attribute("data-state") == "none"
     assert page.locator("#priceGram").inner_text().startswith("0.00071837")
     assert page.locator("#poolUsd").inner_text() == "$7.03"
     assert page.locator(".orbit img").evaluate("img => img.naturalWidth") == 1254
@@ -97,10 +98,12 @@ def test_site(browser):
     for field in ["holders", "poolUsd", "priceGram", "poolRatio", "bluexReserve", "gramReserve"]:
         assert page.locator("#" + field).inner_text() == "—"
     assert page.locator("#usdRate").inner_text() == "Unavailable"
+    assert page.locator("#indexVerification").get_attribute("data-state") == "unavailable"
     offline = False
     page.clock.fast_forward(61000)
     page.get_by_text("No quote", exact=True).wait_for()
     assert page.locator("#holders").inner_text() == "3"
+    assert page.locator("#indexVerification").get_attribute("data-state") == "none"
     assert not errors, errors
     print("Clipboard, local comparison, language preference, outage and recovery passed")
     context.close()
@@ -108,7 +111,7 @@ def test_site(browser):
 
 if __name__ == "__main__":
     with sync_playwright() as runtime:
-        chrome = runtime.chromium.launch(executable_path=shutil.which("google-chrome"))
+        chrome = runtime.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
         try:
             test_site(chrome)
         finally:

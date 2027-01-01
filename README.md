@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./bluecoin-logo.png" width="92" height="92" alt="BlueCoin logo">
   <h1>BlueCoin · BLUEX</h1>
-  <p>A community jetton on <strong>TON mainnet</strong></p>
+  <p>A community jetton on <strong>TON mainnet</strong> · native coin: Gram (GRAM)</p>
   <p>
     <a href="https://hazhanhasani.github.io/BULECOIN-GRAM/"><strong>Project site</strong></a> ·
     <a href="https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ">Tonviewer</a> ·
@@ -22,7 +22,7 @@
 
 Use the [address checker](https://hazhanhasani.github.io/BULECOIN-GRAM/#contract) in English or Persian. It compares the full EQ, UQ or raw address in your browser. The [market dashboard](https://hazhanhasani.github.io/BULECOIN-GRAM/#market) refreshes reserves and indexed prices every minute when open.
 
-Compare the **entire jetton master address** before using any token named BlueCoin. The master identifies the asset. A holder’s jetton wallet and the exchange pool have different addresses.
+Compare the **entire jetton master address** before using any token named BlueCoin. The master identifies the asset. A holder’s jetton wallet and the exchange pool have different addresses. BLUEX is not the native Gram (GRAM).
 
 ```text
 EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ
@@ -59,6 +59,7 @@ EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ
 | [site](site/) | English and Persian website, local comparison and market display |
 | [verification/BLUEX.yaml](verification/BLUEX.yaml) | Copy of the metadata submitted in #7205 |
 | [VERIFICATION-EVIDENCE.md](VERIFICATION-EVIDENCE.md) | Dated contract, indexer and pool observations with direct sources |
+| [docs/TON-STANDARDS.md](docs/TON-STANDARDS.md) | Current TON standards, exact official BOC fixture identity, wallet reconciliation and local simulation |
 | [TOKENOMICS.md](TOKENOMICS.md) | Proposed allocations. Actual balances are on chain. |
 | [docs/GPU-REWARDS.md](docs/GPU-REWARDS.md) | Design and offline cost preview for paying providers in existing BLUEX |
 | [tests](tests/) | Regression tests with deterministic fixtures |
@@ -75,7 +76,7 @@ node tools/check.mjs
 For external checks, run the following command against the current main branch. It reads the master, pool and public website. It never broadcasts a transaction.
 
 ```sh
-node tools/check.mjs master pool public
+node tools/check.mjs master wallets pool public
 ```
 
 The [browser tests](tests/browser.py) exercise eight viewport widths per language, copying, address checks, unavailable data and recovery with local fixtures. To run them with Google Chrome installed, use a Python 3.12 virtual environment and run `python -m pip install playwright==1.62.0` followed by `python tests/browser.py`. The [registry workflow](.github/workflows/registry.yml) compares the project YAML with the submitted commit before running the upstream generator on the pinned base revision.
@@ -84,4 +85,4 @@ After changing the stylesheet, market module or browser code, run `node tools/si
 
 To preview the site, run `python3 -m http.server 8080 --directory site` and open [localhost](http://localhost:8080/). Use [GitHub Actions](.github/workflows/pages.yml) as the Pages source. Keep the spelling of `BULECOIN-GRAM`, the `main` branch and [bluecoin-logo.png](https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png) stable because the master references that exact path.
 
-Project checks verify observed responses. The deployed master source is outside this repository. For details and limitations, see the [evidence report](VERIFICATION-EVIDENCE.md).
+Project checks verify observed responses. The deployed code matches official pinned Tolk Jetton 2.1 BOC fixtures byte-for-byte; all three current holder wallet identities and exact balances reconciled against the master. The historical official Acton v1.1.0 source build matches both BOCs exactly; 48 template tests and five additional official-plus-project fixture tests passed. The latest template has different bytes. These checks are not a formal security audit. For details and reproduction, see the [TON standards and engineering notes](docs/TON-STANDARDS.md) and [evidence report](VERIFICATION-EVIDENCE.md).

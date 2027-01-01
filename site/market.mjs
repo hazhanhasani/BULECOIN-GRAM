@@ -46,6 +46,14 @@ export function parseJetton(data) {
   return data.holders_count;
 }
 
+// TonAPI publishes a separate classification. Never infer Tonkeeper approval
+// from this status, nor treat the absence of a known enum as verification.
+export function parseJettonDetails(data) {
+  const holders = parseJetton(data);
+  const known = ["none","whitelist","graylist","blacklist"];
+  return { holders, verification: known.includes(data.verification) ? data.verification : null };
+}
+
 // Both mainnet encodings refer to the same account. Compare the entire
 // string, including the checksum. Never accept a testnet flag or a prefix.
 export const NON_BOUNCEABLE = "UQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9tkM";

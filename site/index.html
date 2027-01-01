@@ -15,8 +15,8 @@
   <title>BlueCoin (BLUEX) · TON mainnet</title>
   <link rel="canonical" href="https://hazhanhasani.github.io/BULECOIN-GRAM/">
   <link rel="icon" href="./bluecoin-logo.png">
-  <link rel="stylesheet" href="./styles.css?v=a3ca724ebeb8645b">
-  <script type="module" src="./app.js?v=cc24094f44bcf6b5"></script>
+  <link rel="stylesheet" href="./styles.css?v=55ca22234ce569f4">
+  <script type="module" src="./app.js?v=41867fd1e3ba2c7f"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-fa="رفتن به محتوا">Skip to content</a>
@@ -44,7 +44,7 @@
             TON MAINNET
           </div>
           <h1 dir="ltr">Blue<span>Coin</span></h1>
-          <p data-fa="بلوکوین (BLUEX) یک توکن روی شبکهٔ TON است. آدرس قرارداد را تطبیق دهید و موجودی استخر و توزیع توکن‌ها را بررسی کنید.">BLUEX is a community jetton on TON. Check the master address, explore the pool and see how tokens are distributed.</p>
+          <p data-fa="بلوکوین (BLUEX) یک توکن روی شبکهٔ TON است. گرام (GRAM) ارز بومی شبکه است و با BLUEX تفاوت دارد. آدرس قرارداد و داده‌های استخر را بررسی کنید.">BLUEX is a community jetton on TON. Gram (GRAM) is the native coin; BLUEX is a separate asset. Check the master and pool data.</p>
           <div class="address-block">
             <div class="label" data-fa="آدرس قرارداد اصلی توکن">Jetton master address</div>
             <code dir="ltr" id="contractAddress">EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ</code>
@@ -109,6 +109,7 @@
             <div><dt data-fa="نقدینگی تخمینی استخر">Estimated pool liquidity</dt><dd dir="ltr" id="poolUsd">—</dd></div>
             <div><dt data-fa="قیمت دلاری هر BLUEX از TonAPI">USD per BLUEX · TonAPI</dt><dd dir="auto" id="usdRate">—</dd></div>
             <div><dt data-fa="آدرس‌های دارنده، شامل قراردادها">Holder addresses, including contracts</dt><dd id="holders">—</dd></div>
+            <div class="classification"><dt data-fa="طبقه‌بندی جاری TonAPI">Current TonAPI classification</dt><dd dir="auto" id="indexVerification" data-state="unavailable">—</dd></div>
           </dl>
         </div>
         <aside>
@@ -143,14 +144,14 @@
       <div class="reviews">
         <h3 data-fa="فهرست دارایی‌های Tonkeeper">Tonkeeper asset registry</h3>
         <a class="review-link out" href="https://github.com/tonkeeper/ton-assets/pull/7205" data-fa="پیگیری درخواست شمارهٔ ۷۲۰۵">Track submission #7205</a>
-        <p data-fa="ارسال درخواست به‌معنی تأیید توکن نیست. نتیجه را از صفحهٔ رسمی درخواست ببینید.">Follow the link for the current decision. A submission alone does not establish verification.</p>
+        <p data-fa="ارسال درخواست به‌معنی تأیید توکن نیست. نتیجه را از صفحهٔ رسمی درخواست ببینید؛ طبقه‌بندی زندهٔ TonAPI وضعیت جداگانهٔ نمایه‌ساز است.">Follow the link for the current decision. A submission alone does not establish verification; the live TonAPI classification is a separate indexer status.</p>
         <p data-fa="در بررسی ۲ ژانویهٔ ۲۰۲۷ به وقت تهران، TonAPI وضعیت تأیید را «none» گزارش کرد. دو درخواست قبلی بدون ادغام بسته شدند.">On 2 January 2027 in Tehran, TonAPI reported a verification status of “none”. The two previous requests closed without a merge.</p>
         <div class="sources">
           <a class="out" href="https://github.com/tonkeeper/ton-assets/pull/6222" dir="ltr">#6222</a>
           <a class="out" href="https://github.com/tonkeeper/ton-assets/pull/6529" dir="ltr">#6529</a>
         </div>
         <h3 data-fa="بررسی قرارداد توسط پروژه">Project contract checks</h3>
-        <p data-fa="قرارداد اصلی در همان تاریخ، صدور غیرفعال و نبود مدیر فعلی و بعدی را گزارش کرد. دامنهٔ بررسی و اختلاف با داده‌های قدیمی‌تر در گزارش آمده است.">On the same date, the master reported minting disabled and no active or pending administrator. The report explains the scope of these checks and a discrepancy in older indexed data.</p>
+        <p data-fa="قرارداد اصلی در همان تاریخ، صدور غیرفعال و نبود مدیر فعلی و بعدی را گزارش کرد. تطبیق کد با نمونه‌های رسمی و محدودیت‌ها در گزارش آمده است. این بررسی ممیزی رسمی امنیتی نیست.">On the same date, the master reported minting disabled and no active or pending administrator. Read the report for scope, official code fixture comparisons and limitations. These checks are not a formal security audit.</p>
         <div class="sources">
           <a class="out" href="https://github.com/hazhanhasani/BULECOIN-GRAM/blob/main/VERIFICATION-EVIDENCE.md" data-fa="گزارش پروژه">Project report</a>
           <a class="out" href="https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data" data-fa="پاسخ قرارداد">Contract response</a>

@@ -31,7 +31,7 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
       reserve0:'5000000027',reserve1:'6960185222757',lp_total_supply_usd:'7.025146542',
       is_locked:false,deprecated:false,tags:['pool:type:constant_product','pool:liquidity:no']
     }} : url.includes('/jettons/') ? {
-      mintable:false,total_supply:'100000000000000000',holders_count:3,
+      verification:"none",mintable:false,total_supply:'100000000000000000',holders_count:3,
       metadata:{address:RAW,symbol:'BLUEX',decimals:'9'}
     } : {rates:{[MASTER]:{prices:{USD:0}}}};
     return {ok:true,json:async()=>body};
@@ -39,6 +39,7 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
   await import('../site/app.js');
   await setImmediate();
   assert.equal(el('holders').textContent,'3');
+  assert.equal(el('indexVerification').dataset.state,'none');
   assert.equal(el('usdRate').textContent,'No quote');
   assert.equal(el('poolUsd').textContent,'$7.03');
   assert.equal(el('liveStatus').classList.live,true);
@@ -70,10 +71,12 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
     assert.equal(el(id).textContent,'—');
   assert.equal(el('liveStatus').classList.live,false);
   assert.equal(el('usdRate').textContent,'Unavailable');
+  assert.equal(el('indexVerification').dataset.state,'unavailable');
   offline = false;
   await refresh();
   assert.match(el('priceGram').textContent,/^0\.00071837/);
   assert.equal(el('holders').textContent,'3');
+  assert.equal(el('indexVerification').dataset.state,'none');
 });
 
 test('market changes invalidate the importing script and HTML, independent of the stylesheet', () => {

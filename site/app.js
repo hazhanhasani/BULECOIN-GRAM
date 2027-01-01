@@ -1,4 +1,4 @@
-import { MASTER, POOL, parsePool, parseJetton, parseRates, matchesMaster } from "./market.mjs?v=3980e897c9525f0c";
+import { MASTER, POOL, parsePool, parseJettonDetails, parseRates, matchesMaster } from "./market.mjs?v=77f1958d932e5ab2";
 
 const el = id => document.getElementById(id);
 const show = (id, value) => { el(id).textContent = value; };
@@ -75,7 +75,7 @@ function renderPool(result, time) {
 async function refresh() {
   const results = await Promise.allSettled([
     get("https://api.ston.fi/v1/pools/" + POOL).then(parsePool),
-    get("https://tonapi.io/v2/jettons/" + MASTER).then(parseJetton),
+    get("https://tonapi.io/v2/jettons/" + MASTER).then(parseJettonDetails),
     get("https://tonapi.io/v2/rates?tokens=" + MASTER + "&currencies=usd,ton").then(parseRates)
   ]);
   snapshot = { results, time: new Date().toISOString().slice(11, 19) };
@@ -85,7 +85,16 @@ async function refresh() {
 
 function render({results: [pool, holders, price], time}) {
   renderPool(pool, time);
-  show("holders", holders.status === "fulfilled" ? holders.value.toLocaleString("en-US") : "—");
+  show("holders", holders.status === "fulfilled" ? holders.value.holders.toLocaleString("en-US") : "—");
+  const verification = holders.status === "fulfilled" ? holders.value.verification : null;
+  const classifications = {
+    none: tr("none · unlisted in TonAPI", "none · فهرست‌نشده در TonAPI"),
+    whitelist: tr("whitelist · TonAPI classification", "whitelist · طبقه‌بندی TonAPI"),
+    graylist: tr("graylist · TonAPI classifies as graylisted", "graylist · فهرست خاکستری TonAPI"),
+    blacklist: tr("blacklist · TonAPI warning", "blacklist · هشدار TonAPI")
+  };
+  show("indexVerification", verification === null ? tr("Unavailable", "در دسترس نیست") : classifications[verification]);
+  el("indexVerification").dataset.state = verification ?? "unavailable";
   show("usdRate", price.status !== "fulfilled" ? tr("Unavailable", "در دسترس نیست") :
     price.value === null ? tr("No quote", "بدون قیمت") : "$" + format(price.value));
 }

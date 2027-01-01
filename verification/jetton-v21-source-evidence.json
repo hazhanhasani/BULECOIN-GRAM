@@ -1,0 +1,32 @@
+{
+  "acton": "1.1.0 (9cf4d1f 2026-05-22)",
+  "matches": {
+    "JettonMinter": {
+      "boc_sha256": "4846a1ca50e443f1e85cb7f28225f5e656e15bc9bd1e3013daf30117e8c7d7dc",
+      "bytes": 1591,
+      "cell_hash": "6bf8f48ca97d3fd9c8e553344efe7af030c322459e2ee2197a052162f1961bfb",
+      "three_way_exact": true
+    },
+    "JettonWallet": {
+      "boc_sha256": "a5d5b08df7c606e4e8c983f607f1c37440a5f2d42c32df6867af3ca7b91ceb18",
+      "bytes": 708,
+      "cell_hash": "7bfa53bce90ce26cd368ec2989eba2bd15d286104742f0e04659f485a03012ba",
+      "three_way_exact": true
+    }
+  },
+  "metadata_master": "EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ",
+  "official_abi_revision": "7dc57067d85c95dc25c09ccaaf108eaba62f6303",
+  "official_fixture_suite": "5 passed in 2 files (4 official plus custom revocation test)",
+  "official_source_suite": "48 passed in 6 files",
+  "release_archive_sha256": "c2e640eacbb5b6ece1c343cab2ab6d2db74643d0706777aad181ed7e6e1bfc16",
+  "source_contract_sha256": {
+    "JettonMinter.tolk": "1506620462ebb5575d556dc301aaa9a5ba4f595b804317defc52c40fd904a43b",
+    "JettonWallet.tolk": "beb1eabde17b13aa34c175ce26a3c182b6397f5316f47d7587d1aade5c73bebd",
+    "errors.tolk": "2ebbd5f3f956303c28c76d818f57e94efa5bb1a113206a7ef6b2577883b8ecfd",
+    "fees-management.tolk": "8917e888528453242373c0419c8305f741527caaaf643aca6a2027dcc182b011",
+    "jetton-utils.tolk": "a693f71e69017a524c963e2cb3a3eb6caeec3747bf7a20bbcdd173c34e59fe1d",
+    "messages.tolk": "9b2f65d410586823ace5ea7b0d6890e2051f92e271d0c8d847e5537641fb74ff",
+    "sharding.tolk": "b5ee803a7cbed2022bc08f39cc6702a9db5ef4ee78fdbff6029aef0e8d122a92",
+    "storage.tolk": "6e47ab130863d776b6d70638c058116d0cac04e21cd90876214e861edb57f481"
+  }
+}

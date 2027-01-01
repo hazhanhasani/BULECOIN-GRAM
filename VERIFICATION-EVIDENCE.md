@@ -16,6 +16,25 @@
 
 Read [get_jetton_data](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data) and [get_next_admin_address](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_next_admin_address) directly. These checks cover published contract behavior. The project supports only the TON mainnet master identified above. Its source code is absent from this repository, so these checks cannot establish correctness of all paths in the deployed program.
 
+### Added exact code and holder verification
+
+A later read-only check on 2 January 2027 (Tehran) matched the active
+master BOC (1591 bytes) and wallet BOC returned by the master (708 bytes)
+byte-for-byte against the pinned official Tolk Jetton 2.1 ABI catalog.
+The three indexed owner addresses independently matched their
+master-derived jetton wallets and each wallet reported the expected
+owner, BLUEX master and exact base-unit balance. The validated balances
+sum to 100000000000000000, matching the master’s issued supply. The
+STON V2 getter and index also matched exactly, with token0 resolving to
+the pTON master and token1 to BLUEX, both owned by the expected router.
+Router wallet totals are not pool reserves.
+
+The new local fixture regression covers revocation and rejected former
+administrator operations; all five official-plus-project emulator tests
+passed. [Standards and engineering notes](docs/TON-STANDARDS.md) record
+the exact fixture commit and hashes, commands and test patch.
+Independent local source-build reproduction using the official historical Acton v1.1.0 embedded template produced exact matching master and wallet BOC bytes; all 48 original source-template tests passed. The newer v1.2.1 template produces different bytes. The [machine-readable evidence](verification/jetton-v21-source-evidence.json) records the historical source and binary hashes. This is not a certified audit, listing decision or production transaction.
+
 ### Index discrepancy
 
 [TON Center v3](https://toncenter.com/api/v3/jetton/masters?address=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) showed an administrator and minting enabled at logical time `103273006000007`. [The account itself](https://toncenter.com/api/v2/getAddressInformation?address=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) had a later transaction at `103276992000014`. The legacy getTokenData endpoint returned HTTP 409. This is consistent with a stale index entry. The newer master getters and TonAPI both report minting disabled. Recheck before relying on any indexed data.
