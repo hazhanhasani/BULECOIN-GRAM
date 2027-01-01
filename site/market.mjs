@@ -46,6 +46,14 @@ export function parseJetton(data) {
   return data.holders_count;
 }
 
+// TonAPI publishes a separate classification. Never infer Tonkeeper approval
+// from this status, nor treat the absence of a known enum as verification.
+export function parseJettonDetails(data) {
+  const holders = parseJetton(data);
+  const known = ["none","whitelist","graylist","blacklist"];
+  return { holders, verification: known.includes(data.verification) ? data.verification : null };
+}
+
 // Both mainnet encodings refer to the same account. Compare the entire
 // string, including the checksum. Never accept a testnet flag or a prefix.
 export const NON_BOUNCEABLE = "UQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9tkM";
@@ -53,4 +61,49 @@ export function matchesMaster(input) {
   if (typeof input !== "string") return false;
   const address = input.trim();
   return address === MASTER || address === NON_BOUNCEABLE || address.toLowerCase() === RAW;
+}
+
+// TonAPI's documented unauthenticated allowance is one request per four
+// seconds. Use a safety margin and a monotonic clock, even after errors.
+export const TONAPI_MIN_INTERVAL_MS = 4250;
+export function retryAfterMs(value, wallNow=Date.now()) {
+  if(typeof value !== "string") return null;
+  if(/^\d+$/.test(value)) {
+    // Extremely long but valid waits must not fall back to a short retry.
+    const ms = Number(value) * 1000;
+    return Math.min(Number.MAX_SAFE_INTEGER, ms);
+  }
+  if(!/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/.test(value)) return null;
+  const target=Date.parse(value);
+  return Number.isFinite(target) ? Math.max(0,target-wallNow) : null;
+}
+
+export function createTonApiScheduler({
+  now=()=>performance.now(),
+  sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms)),
+  maxWaitMs=30000
+}={}) {
+  if(!Number.isFinite(maxWaitMs) || maxWaitMs < TONAPI_MIN_INTERVAL_MS || maxWaitMs > 30000)
+    throw Error("Invalid TonAPI wait bound");
+  let nextStart=-Infinity, cooldown=-Infinity, queue=Promise.resolve();
+  function schedule(task) {
+    const result=queue.then(async()=>{
+      // Recheck after each sleep to tolerate an early timer or a new cooldown.
+      for(;;) {
+        const delay=Math.max(nextStart,cooldown)-now();
+        if(delay<=0) break;
+        if(delay>maxWaitMs) throw Error("TonAPI cooldown active; retry later");
+        await sleep(Math.ceil(delay));
+      }
+      nextStart=now()+TONAPI_MIN_INTERVAL_MS;
+      return task();
+    });
+    queue=result.catch(()=>{});
+    return result;
+  }
+  function defer(ms) {
+    if(!Number.isFinite(ms) || ms < 0) throw Error("Invalid TonAPI cooldown");
+    cooldown=Math.max(cooldown,now()+ms);
+  }
+  return {schedule,defer};
 }

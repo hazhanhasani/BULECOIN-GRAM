@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/ston-pool-audit.yml'
       - 'tools/check.mjs'
+      - 'tools/wallet-audit.mjs'
       - 'site/market.mjs'
       - 'verification/BLUEX.yaml'
   workflow_dispatch:

@@ -15,8 +15,8 @@
   <title>BlueCoin (BLUEX) · TON mainnet</title>
   <link rel="canonical" href="https://hazhanhasani.github.io/BULECOIN-GRAM/">
   <link rel="icon" href="./bluecoin-logo.png">
-  <link rel="stylesheet" href="./styles.css?v=a3ca724ebeb8645b">
-  <script type="module" src="./app.js?v=cc24094f44bcf6b5"></script>
+  <link rel="stylesheet" href="./styles.css?v=55ca22234ce569f4">
+  <script type="module" src="./app.js?v=6fa57376a510a573"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main" data-fa="رفتن به محتوا">Skip to content</a>
@@ -44,7 +44,7 @@
             TON MAINNET
           </div>
           <h1 dir="ltr">Blue<span>Coin</span></h1>
-          <p data-fa="بلوکوین (BLUEX) یک توکن روی شبکهٔ TON است. آدرس قرارداد را تطبیق دهید و موجودی استخر و توزیع توکن‌ها را بررسی کنید.">BLUEX is a community jetton on TON. Check the master address, explore the pool and see how tokens are distributed.</p>
+          <p data-fa="بلوکوین (BLUEX) یک توکن روی شبکهٔ TON است. گرام (GRAM) ارز بومی شبکه است و با BLUEX تفاوت دارد. آدرس قرارداد و داده‌های استخر را بررسی کنید.">BLUEX is a community jetton on TON. Gram (GRAM) is the native coin; BLUEX is a separate asset. Check the master and pool data.</p>
           <div class="address-block">
             <div class="label" data-fa="آدرس قرارداد اصلی توکن">Jetton master address</div>
             <code dir="ltr" id="contractAddress">EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ</code>
@@ -65,7 +65,7 @@
         </div>
       </div>
       <dl class="wrap facts">
-        <div><dt data-fa="تعداد توکن‌های صادرشده">Issued supply</dt><dd dir="ltr">100,000,000 <small>BLUEX</small></dd></div>
+        <div><dt data-fa="عرضهٔ ثبت‌شده">Observed supply</dt><dd dir="ltr">100,000,000 <small>BLUEX</small></dd></div>
         <div><dt data-fa="تعداد اعشار">Decimals</dt><dd>9</dd></div>
         <div><dt data-fa="صدور توکن جدید">Minting</dt><dd data-fa="غیرفعال">Disabled</dd></div>
         <div><dt data-fa="مدیر قرارداد">Administrator</dt><dd data-fa="ندارد">None</dd></div>
@@ -109,6 +109,7 @@
             <div><dt data-fa="نقدینگی تخمینی استخر">Estimated pool liquidity</dt><dd dir="ltr" id="poolUsd">—</dd></div>
             <div><dt data-fa="قیمت دلاری هر BLUEX از TonAPI">USD per BLUEX · TonAPI</dt><dd dir="auto" id="usdRate">—</dd></div>
             <div><dt data-fa="آدرس‌های دارنده، شامل قراردادها">Holder addresses, including contracts</dt><dd id="holders">—</dd></div>
+            <div class="classification"><dt data-fa="طبقه‌بندی جاری TonAPI">Current TonAPI classification</dt><dd dir="auto" id="indexVerification" data-state="unavailable">—</dd></div>
           </dl>
         </div>
         <aside>
@@ -116,7 +117,7 @@
           <p data-fa="نسبت ذخایر نرخ قطعی معامله نیست. حتی معاملهٔ کوچک می‌تواند قیمت را تغییر دهد. اگر TonAPI عدد صفر برگرداند، «بدون قیمت» می‌بینید. خط تیره یعنی داده تأیید نشد.">Even a small swap can move the price away from the pool ratio. “No quote” means TonAPI returned zero. A dash means the data could not be confirmed.</p>
         </aside>
         <div class="sources">
-          <span data-fa="به‌روزرسانی هر ۶۰ ثانیه">Refreshes every 60 seconds</span>
+          <span data-fa="به‌روزرسانی ۶۰ ثانیه پس از تکمیل">Refreshes 60 seconds after completion</span>
           <a class="out" href="https://api.ston.fi/v1/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX" data-fa="ذخایر استخر">Reserves</a>
           <a class="out" href="https://tonapi.io/v2/rates?tokens=EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ&amp;currencies=usd,ton" data-fa="قیمت ثبت‌شده">Indexed price</a>
           <a class="out" href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ" data-fa="اطلاعات توکن">Jetton data</a>
@@ -131,7 +132,7 @@
       </div>
       <div>
         <h3 class="big" dir="ltr">99.993%</h3>
-        <p data-fa="در زمان بررسی، تقریباً این سهم از توکن‌ها در یک آدرس بود. از سه آدرس دارنده، یکی قرارداد صرافی بود. این تمرکز و نقدینگی کم می‌تواند فروش را دشوار کند.">One address held approximately this share of the supply. One of the three holders was an exchange contract. This concentration and the shallow pool can make selling difficult.</p>
+        <p data-fa="در زمان بررسی، تقریباً این سهم از توکن‌ها در یک آدرس بود. از سه آدرس دارنده، یکی قرارداد صرافی بود. این تمرکز و نقدینگی کم می‌تواند فروش را دشوار کند. صدور غیرفعال است؛ سوزاندن معتبر توکن می‌تواند عرضهٔ ثبت‌شده را کاهش دهد.">One address held approximately this share of the supply. One of the three holders was an exchange contract. This concentration and the shallow pool can make selling difficult. Minting is disabled; valid burns can reduce the observed supply.</p>
         <a class="out" href="https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/holders?limit=10&amp;offset=0" data-fa="بررسی موجودی دارندگان">Inspect holder balances</a>
       </div>
     </section>
@@ -143,14 +144,14 @@
       <div class="reviews">
         <h3 data-fa="فهرست دارایی‌های Tonkeeper">Tonkeeper asset registry</h3>
         <a class="review-link out" href="https://github.com/tonkeeper/ton-assets/pull/7205" data-fa="پیگیری درخواست شمارهٔ ۷۲۰۵">Track submission #7205</a>
-        <p data-fa="ارسال درخواست به‌معنی تأیید توکن نیست. نتیجه را از صفحهٔ رسمی درخواست ببینید.">Follow the link for the current decision. A submission alone does not establish verification.</p>
+        <p data-fa="ارسال درخواست به‌معنی تأیید توکن نیست. نتیجه را از صفحهٔ رسمی درخواست ببینید؛ طبقه‌بندی زندهٔ TonAPI وضعیت جداگانهٔ نمایه‌ساز است.">Follow the link for the current decision. A submission alone does not establish verification; the live TonAPI classification is a separate indexer status.</p>
         <p data-fa="در بررسی ۲ ژانویهٔ ۲۰۲۷ به وقت تهران، TonAPI وضعیت تأیید را «none» گزارش کرد. دو درخواست قبلی بدون ادغام بسته شدند.">On 2 January 2027 in Tehran, TonAPI reported a verification status of “none”. The two previous requests closed without a merge.</p>
         <div class="sources">
           <a class="out" href="https://github.com/tonkeeper/ton-assets/pull/6222" dir="ltr">#6222</a>
           <a class="out" href="https://github.com/tonkeeper/ton-assets/pull/6529" dir="ltr">#6529</a>
         </div>
         <h3 data-fa="بررسی قرارداد توسط پروژه">Project contract checks</h3>
-        <p data-fa="قرارداد اصلی در همان تاریخ، صدور غیرفعال و نبود مدیر فعلی و بعدی را گزارش کرد. دامنهٔ بررسی و اختلاف با داده‌های قدیمی‌تر در گزارش آمده است.">On the same date, the master reported minting disabled and no active or pending administrator. The report explains the scope of these checks and a discrepancy in older indexed data.</p>
+        <p data-fa="قرارداد اصلی در همان تاریخ، صدور غیرفعال و نبود مدیر فعلی و بعدی را گزارش کرد. تطبیق کد با نمونه‌های رسمی و محدودیت‌ها در گزارش آمده است. این بررسی ممیزی رسمی امنیتی نیست.">On the same date, the master reported minting disabled and no active or pending administrator. Read the report for scope, official code fixture comparisons and limitations. These checks are not a formal security audit.</p>
         <div class="sources">
           <a class="out" href="https://github.com/hazhanhasani/BULECOIN-GRAM/blob/main/VERIFICATION-EVIDENCE.md" data-fa="گزارش پروژه">Project report</a>
           <a class="out" href="https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data" data-fa="پاسخ قرارداد">Contract response</a>

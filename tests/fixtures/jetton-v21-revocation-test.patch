@@ -1,0 +1,87 @@
+diff --git a/data/jettons/jetton_2_1/tests/jetton_minter_local.test.tolk b/data/jettons/jetton_2_1/tests/jetton_minter_local.test.tolk
+index 5b434b6..9325786 100644
+--- a/data/jettons/jetton_2_1/tests/jetton_minter_local.test.tolk
++++ b/data/jettons/jetton_2_1/tests/jetton_minter_local.test.tolk
+@@ -136,3 +136,82 @@ get fun `test jetton 2.1 minter mints and rejects unauthorized admin`() {
+     });
+     expect(minter.getJettonData().adminAddress).toEqual(admin.address);
+ }
++
++// Local emulation only: consume the exact public fixture bytes, no network transactions.
++get fun `test BLUEX standard minter revocation disables all privileged paths`() {
++    val admin = testing.treasury("bluex-local-former-admin");
++    val successor = testing.treasury("bluex-local-pending-admin");
++    val recipient = testing.treasury("bluex-local-recipient");
++    val minter = deployJetton21Minter(admin.address);
++    val initialMetadataHash = minter.getJettonData().jettonContent.hash();
++    val amount = 100000000000000000;
++    val initialMint = minter.sendMintNewJettons(admin.address, 101, recipient.address,
++        grams("0.25"), {
++            queryId: 101, jettonAmount: amount, transferInitiator: null,
++            sendExcessesTo: admin.address, forwardTonAmount: 0,
++            forwardPayload: emptyJetton21ForwardPayload(),
++        }, { value: grams("0.5"), bounce: false });
++    expect(initialMint).toHaveSuccessfulTx<MintNewJettons>({
++        from: admin.address, to: minter.address, exitCode: 0,
++    });
++    expect(minter.getJettonData().totalSupply).toEqual(amount);
++    val nominate = minter.sendChangeMinterAdmin(admin.address, 102, successor.address,
++        { value: grams("0.05"), bounce: false });
++    expect(nominate).toHaveSuccessfulTx<ChangeMinterAdmin>({
++        from: admin.address, to: minter.address, exitCode: 0,
++    });
++    expect(minter.getNextAdminAddress()).toEqual(successor.address);
++    val drop = minter.sendDropMinterAdmin(admin.address, 103,
++        { value: grams("0.05"), bounce: false });
++    expect(drop).toHaveSuccessfulTx<DropMinterAdmin>({
++        from: admin.address, to: minter.address, exitCode: 0,
++    });
++    expect(minter.getNextAdminAddress()).toBeNull();
++    expect(minter.getJettonData().adminAddress).toBeNull();
++    expect(minter.getJettonData().mintable).toBeFalse();
++    // The pinned implementation asserts adminAddress! before comparing sender.
++    // With no admin, TVM aborts with type-check exit 7, not NotOwner (73).
++    val unauthorizedMint = minter.sendMintNewJettons(admin.address, 104, recipient.address,
++        grams("0.25"), {
++            queryId: 104, jettonAmount: 1, transferInitiator: null,
++            sendExcessesTo: admin.address, forwardTonAmount: 0,
++            forwardPayload: emptyJetton21ForwardPayload(),
++        }, { value: grams("0.5"), bounce: false });
++    expect(unauthorizedMint).toHaveFailedTx<MintNewJettons>({
++        from: admin.address, to: minter.address, exitCode: 7,
++    });
++    val nominateAgain = minter.sendChangeMinterAdmin(admin.address, 105, admin.address,
++        { value: grams("0.05"), bounce: false });
++    expect(nominateAgain).toHaveFailedTx<ChangeMinterAdmin>({
++        from: admin.address, to: minter.address, exitCode: 7,
++    });
++    val claim = minter.sendClaimMinterAdmin(successor.address, 106,
++        { value: grams("0.05"), bounce: false });
++    expect(claim).toHaveFailedTx<ClaimMinterAdmin>({
++        from: successor.address, to: minter.address, exitCode: 7,
++    });
++    val metadata = minter.sendChangeMinterMetadata(admin.address, 107,
++        buildJetton21Metadata("https://example.com/changed.json"),
++        { value: grams("0.05"), bounce: false });
++    expect(metadata).toHaveFailedTx<ChangeMinterMetadata>({
++        from: admin.address, to: minter.address, exitCode: 7,
++    });
++    val upgrade = minter.sendUpgradeMinterCode(admin.address, 108,
++        beginCell().endCell(), beginCell().endCell(),
++        { value: grams("0.05"), bounce: false });
++    expect(upgrade).toHaveFailedTx<UpgradeMinterCode>({
++        from: admin.address, to: minter.address, exitCode: 7,
++    });
++    val fakeBurn = minter.sendBurnNotificationForMinter(admin.address, 109, 1, recipient.address,
++        admin.address, { value: grams("0.05"), bounce: false });
++    expect(fakeBurn).toHaveFailedTx<BurnNotificationForMinter>({
++        from: admin.address, to: minter.address, exitCode: Errors.NotValidWallet,
++    });
++    val after = minter.getJettonData();
++    expect(after.totalSupply).toEqual(amount);
++    expect(after.adminAddress).toBeNull();
++    expect(after.mintable).toBeFalse();
++    expect(minter.getNextAdminAddress()).toBeNull();
++    expect(after.jettonContent.hash()).toEqual(initialMetadataHash);
++    expect(after.jettonWalletCode.hash()).toEqual(build("JettonWallet").hash());
++}

@@ -124,3 +124,13 @@ test('the registry record, master address and public links stay consistent', () 
     assert.ok(url.startsWith('https://') && html.includes('"' + url + '"'), url);
   }
 });
+
+import * as market from '../site/market.mjs';
+test('indexer verification labels are explicit, bounded and never infer approval from unknown data',()=>{
+  const data={metadata:{address:RAW,symbol:'BLUEX',decimals:'9'},mintable:false,total_supply:'100000000000000000',holders_count:3};
+  for(const verification of ['none','whitelist','graylist','blacklist'])
+    assert.deepEqual(market.parseJettonDetails({...data,verification}),{holders:3,verification});
+  for(const verification of [undefined,null,true,'verified','WhItElIsT',{}])
+    assert.deepEqual(market.parseJettonDetails({...data,verification}),{holders:3,verification:null});
+  assert.throws(()=>market.parseJettonDetails({...data,mintable:true,verification:'whitelist'}));
+});

@@ -201,3 +201,7 @@ html[dir=rtl] { font-family:Tahoma,"Segoe UI",sans-serif }
   .facts dd { font-size:17px }
   .market-grid>* { padding-inline:16px }
 }
+
+/* Indexer classification is informational; avoid a green approval badge. */
+.classification dd { text-align:end; font-size:14px; max-width:52%; color:var(--muted) }
+.classification dd[data-state="graylist"], .classification dd[data-state="blacklist"] { color:#f9ba81 }

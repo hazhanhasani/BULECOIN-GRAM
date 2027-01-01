@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/bluex-audit.yml'
       - 'tools/check.mjs'
+      - 'tools/wallet-audit.mjs'
       - 'site/market.mjs'
       - 'verification/BLUEX.yaml'
   workflow_dispatch:
@@ -47,7 +48,8 @@ jobs:
             -o audit/next-admin.json
 
           # Record provider snapshots separately from the required master getters.
-          if curl --fail --silent --show-error --retry 1 \
+          # No unpaced retry on the optional TonAPI snapshot.
+          if curl --fail --silent --show-error --max-time 15 \
             "https://tonapi.io/v2/jettons/${JETTON_MASTER}" \
             -o audit/tonapi.json; then
             echo 'TONAPI query: OK'

@@ -18,20 +18,25 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
   t.after(() => { delete globalThis.document; delete navigator.clipboard; });
   let copied;
   navigator.clipboard = {writeText: async text => { copied = text; }};
-  let refresh, offline = false;
+  let refresh, offline = false, elapsed = 0;
+  const tonStarts = [];
+  t.mock.method(performance, 'now', () => elapsed);
   const timer = globalThis.setTimeout;
   t.mock.method(globalThis, 'setTimeout', (fn, delay) => {
-    if (delay === 60000) { refresh = fn; return; }
-    if (delay !== 2200) return timer(fn, delay);
+    if (delay === 60000) { refresh = () => { elapsed += delay; return fn(); }; return; }
+    if (delay === 2200) return;
+    if (delay < 9000) { elapsed += delay; queueMicrotask(fn); return; }
+    return timer(fn, delay);
   });
   t.mock.method(globalThis, 'fetch', async url => {
+    if (new URL(url).hostname === 'tonapi.io') tonStarts.push(elapsed);
     if (offline) return {ok:false,status:503};
     const body = url.includes('/pools/') ? {pool:{
       address:POOL, token0_address:NATIVE, token1_address:MASTER,
       reserve0:'5000000027',reserve1:'6960185222757',lp_total_supply_usd:'7.025146542',
       is_locked:false,deprecated:false,tags:['pool:type:constant_product','pool:liquidity:no']
     }} : url.includes('/jettons/') ? {
-      mintable:false,total_supply:'100000000000000000',holders_count:3,
+      verification:"none",mintable:false,total_supply:'100000000000000000',holders_count:3,
       metadata:{address:RAW,symbol:'BLUEX',decimals:'9'}
     } : {rates:{[MASTER]:{prices:{USD:0}}}};
     return {ok:true,json:async()=>body};
@@ -39,6 +44,9 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
   await import('../site/app.js');
   await setImmediate();
   assert.equal(el('holders').textContent,'3');
+  assert.equal(el('indexVerification').dataset.state,'none');
+  assert.equal(el('indexVerification').textContent,'none · no verification classification');
+  assert.deepEqual(tonStarts,[0,4250]);
   assert.equal(el('usdRate').textContent,'No quote');
   assert.equal(el('poolUsd').textContent,'$7.03');
   assert.equal(el('liveStatus').classList.live,true);
@@ -51,6 +59,7 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
   el('language').click();
   assert.equal(document.documentElement.dir, 'rtl');
   assert.equal(el('usdRate').textContent,'بدون قیمت');
+  assert.equal(el('indexVerification').textContent,'none · بدون طبقه‌بندی تأیید');
   assert.equal(el('poolTime').textContent.includes(timestamp),true);
   assert.match(el('match').textContent, /یکسان/);
   el('addressInput').value = POOL;
@@ -70,10 +79,14 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
     assert.equal(el(id).textContent,'—');
   assert.equal(el('liveStatus').classList.live,false);
   assert.equal(el('usdRate').textContent,'Unavailable');
+  assert.equal(el('indexVerification').dataset.state,'unavailable');
   offline = false;
   await refresh();
   assert.match(el('priceGram').textContent,/^0\.00071837/);
   assert.equal(el('holders').textContent,'3');
+  assert.equal(el('indexVerification').dataset.state,'none');
+  assert.equal(tonStarts.length,6);
+  assert.ok(tonStarts.slice(1).every((start,i)=>start-tonStarts[i]>=4250));
 });
 
 test('market changes invalidate the importing script and HTML, independent of the stylesheet', () => {
