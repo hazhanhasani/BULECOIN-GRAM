@@ -35,7 +35,8 @@ The pool is very shallow. Its reserve ratio alone does not establish a realizabl
 
 - [Submission 6222](https://github.com/tonkeeper/ton-assets/pull/6222) closed without merge on 16 September 2026. A maintainer noted that the team may decline without providing specific reasons.
 - [Submission 6529](https://github.com/tonkeeper/ton-assets/pull/6529) closed without merge on 19 October 2026. No detailed reviewer feedback was present.
-- At inspection, the master was absent from [the generated registry](https://github.com/tonkeeper/ton-assets/blob/main/jettons.json). The direct PNG and project site returned 404 during the initial anonymous checks. This finding does not establish why earlier submissions closed.
+- [Submission 7205](https://github.com/tonkeeper/ton-assets/pull/7205) opened on 2 January 2027 in Tehran. It proposes [one YAML file](https://github.com/hazhanhasani/ton-assets/blob/15d723f51fc8c5fa7899c2128a0c7979f020cddf/jettons/BLUEX.yaml). GitHub initially required maintainer approval before running [the registry workflow](https://github.com/tonkeeper/ton-assets/actions/runs/53202997945). See the request for the live decision.
+- At initial inspection, the master was absent from [the generated registry](https://github.com/tonkeeper/ton-assets/blob/main/jettons.json). The direct PNG and project site returned 404 during the initial anonymous checks. This finding does not establish why earlier submissions closed.
 
 ### Publication and validation results
 
@@ -43,17 +44,18 @@ The repository is now public. On 2 January 2027 (Tehran time), the [site](https:
 
 | Check | Result |
 | --- | --- |
-| [Master and administrators](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53200398311) | Direct TON Center and TonAPI getter checks passed. The optional legacy index endpoint still returned 409. |
-| [Pool](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53200218014) | The pool contract reported raw reserves of 5000000027 and 6960185222757, matching the STON.fi API. |
-| [Deployment](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53200398722) | The second attempt passed the tests and compared public resources with the deployed sources after enabling Pages. |
+| [Master and administrators](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53202794679) | Direct TON Center and TonAPI getter checks passed. The optional legacy index endpoint still returned 409. |
+| [Pool](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53202794636) | The pool contract reported raw reserves of 5000000027 and 6960185222757, matching the STON.fi API. |
+| [Deployment](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53202794688) | The English and Persian site passed the deployment checks. The public HTML, scripts, stylesheet and logo matched the deployed revision. |
+| [Project generator run](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53202156134) | The upstream generator produced exactly one matching BLUEX entry among 3,500 jettons. |
 
 The local candidate passed the registry's [jetton metadata validation function](https://github.com/tonkeeper/ton-assets/blob/c006fde3e64e30df6c8fe4a3a9f4105d763e908d/generator.py) and a separate address comparison against all 3,499 entries in that revision of the generated list. These results concern file syntax and identity only.
 
-## Before requesting another review
+## Maintaining this record
 
 1. Keep the master image URL stable. Its path includes the original spelling `BULECOIN-GRAM`, the `main` branch and lowercase `bluecoin-logo.png`. A renamed repository, branch or file can break that URL.
 2. Run `node tools/check.mjs master pool public` after Pages deploys. Confirm the direct PNG and site load without sign-in, and check links to the project's current channels manually.
 3. Document genuine usage, current holder concentration and liquidity transparently. Exclude unverifiable integrations, draft features and unavailable links. The [distribution plan](TOKENOMICS.md) is a draft. No miner, claims, guaranteed conversion or redemptions are active through the website.
-4. Only submit material changes, using the current [ton-assets instructions](https://github.com/tonkeeper/ton-assets#how-to-create-a-pull-request). Recheck the latest upstream files for duplicates. The local [candidate YAML](verification/BLUEX.yaml) is a draft for `jettons/BLUEX.yaml`. Keep generated files untouched. Registry review is free and discretionary.
+4. Use the [existing submission](https://github.com/tonkeeper/ton-assets/pull/7205) for requested revisions, following the [registry instructions](https://github.com/tonkeeper/ton-assets#how-to-create-a-pull-request). Keep [the project copy](verification/BLUEX.yaml) and the submission revision in [the compatibility test](.github/workflows/registry.yml) in sync. Leave generated files untouched. Registry review is free and discretionary.
 
 Earlier records are available in [September master checks](AUDIT.md) and [September pool checks](STON-POOL-AUDIT.md).

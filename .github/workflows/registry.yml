@@ -20,6 +20,15 @@ jobs:
           persist-credentials: false
       - name: Check identity and artwork
         run: node tools/check.mjs
+      - name: Read the submitted file from the exact fork revision
+        uses: actions/checkout@v6
+        with:
+          repository: hazhanhasani/ton-assets
+          ref: 15d723f51fc8c5fa7899c2128a0c7979f020cddf
+          path: submission
+          persist-credentials: false
+      - name: Verify the project and submitted YAML are identical
+        run: cmp verification/BLUEX.yaml submission/jettons/BLUEX.yaml
       - name: Get the reviewed upstream registry at the submission base
         uses: actions/checkout@v6
         with:
@@ -35,7 +44,9 @@ jobs:
         run: |
           set -euo pipefail
           test ! -e jettons/BLUEX.yaml
-          cp ../verification/BLUEX.yaml jettons/BLUEX.yaml
+          cp ../submission/jettons/BLUEX.yaml jettons/BLUEX.yaml
+          unexpected=$(find accounts collections jettons -mindepth 1 -maxdepth 1 ! -name '*.yaml' ! -path 'jettons/example.yaml.template' -print)
+          test -z "$unexpected" || { echo "$unexpected"; exit 1; }
           python -m pip install -q -r requirements.txt
           python generator.py
           python - <<'PY'

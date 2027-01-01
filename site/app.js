@@ -61,7 +61,10 @@ function renderPool(result, time) {
   show("poolRatio", format(bluex / gram));
   show("gramReserve", format(gram, 9));
   show("bluexReserve", format(bluex, 9));
-  show("poolUsd", usd ? "$" + format(usd, 4) : "—");
+  const dollars = usd && usd >= 0.01 ? usd.toLocaleString("en-US", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  }) : null;
+  show("poolUsd", usd ? "$" + (dollars ?? format(usd, 4)) : "—");
   show("poolRisk", shallow ?
     tr("STON.fi flags low liquidity", "هشدار نقدینگی پایین در STON.fi") :
     tr("Check liquidity before trading", "پیش از معامله نقدینگی را بررسی کنید"));

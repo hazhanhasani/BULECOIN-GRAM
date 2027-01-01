@@ -8,10 +8,10 @@ const pool = { address: POOL, token0_address: NATIVE, token1_address: MASTER,
   reserve0: '5000000027', reserve1: '6960185222757', deprecated: false, is_locked: false,
   tags: ['pool:type:constant_product','pool:liquidity:no'], lp_total_supply_usd: '7.025146542' };
 
-test('no historical quote in HTML and both prior submissions are disclosed', () => {
+test('no historical quote in HTML and all three submissions are disclosed', () => {
   assert.ok(html.includes(MASTER) && html.includes(POOL));
   assert.doesNotMatch(html, /under review|0\.000718|1,392|6,960|\$0\.001/i);
-  for (const n of [6222, 6529]) assert.ok(html.includes('ton-assets/pull/' + n));
+  for (const n of [6222, 6529, 7205]) assert.ok(html.includes('ton-assets/pull/' + n));
 });
 test('pool is identified by its master addresses, independent of order', () => {
   const values = parsePool({pool});

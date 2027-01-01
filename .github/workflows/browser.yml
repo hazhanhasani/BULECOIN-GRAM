@@ -1,0 +1,32 @@
+name: BLUEX website tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "tests/**"
+      - "tools/**"
+      - ".github/workflows/browser.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: node --test tests/*.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check both languages across mobile and desktop widths
+        run: |
+          google-chrome --version
+          python -m pip install -q playwright==1.62.0
+          python tests/browser.py

@@ -131,6 +131,7 @@ aside p { font-size:15px; margin-top:5px }
 .split { border-bottom:1px solid var(--line) }
 .split p { margin-bottom:16px }
 .big { font-size:clamp(46px,6vw,74px); line-height:1; color:#73cbff; font-weight:630; letter-spacing:-.06em; margin-bottom:20px }
+.review-link { display:inline-block; padding:9px 15px; border:1px solid #2e5480; border-radius:9px; background:#0b2141; margin:4px 0 15px }
 .reviews h3:not(:first-child) { margin-top:34px }
 footer .wrap { justify-content:space-between; gap:26px; padding-block:38px }
 footer p { font-size:14px; max-width:540px }

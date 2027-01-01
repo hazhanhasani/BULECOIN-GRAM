@@ -39,7 +39,7 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
   await setImmediate();
   assert.equal(el('holders').textContent,'3');
   assert.equal(el('usdRate').textContent,'No quote');
-  assert.equal(el('poolUsd').textContent,'$7.025');
+  assert.equal(el('poolUsd').textContent,'$7.03');
   assert.equal(el('liveStatus').classList.live,true);
   await el('copyContract').click();
   assert.equal(copied,MASTER);
