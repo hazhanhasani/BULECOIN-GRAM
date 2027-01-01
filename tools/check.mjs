@@ -5,12 +5,15 @@ import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
 import { MASTER, POOL, parsePool, parseJetton, parseRates } from "../site/market.mjs";
 
+import { checkAssets } from "./site-assets.mjs";
+
 const project = "hazhanhasani/BULECOIN-GRAM";
 const logo = "https://raw.githubusercontent.com/" + project + "/main/bluecoin-logo.png";
 const site = "https://hazhanhasani.github.io/BULECOIN-GRAM/";
 const read = file => readFileSync(new URL("../" + file, import.meta.url));
 
 export function verifyLocal() {
+  checkAssets();
   const identity = read("verification/BLUEX.yaml").toString();
   for (const line of ["address: " + MASTER, "symbol: BLUEX", "name: BlueCoin", "decimals: 9",
     'image: "' + logo + '"', '  - "' + site + '"']) {
@@ -108,7 +111,7 @@ async function checkPublic() {
   assert.ok(html.includes(MASTER) && html.includes(POOL) && html.includes("ton-assets/pull/6529"));
   assert.doesNotMatch(html, /verification under review/i);
   for (const file of ["market.mjs", "app.js", "styles.css", "bluecoin-logo.png"]) {
-    const response = await request(site + file + version(file));
+    const response = await request(site + file + (file.endsWith(".png") ? "" : version(file)));
     if (file.endsWith("js")) assert.match(response.headers.get("content-type") ?? "", /javascript/);
     assert.ok(Buffer.from(await response.arrayBuffer()).equals(read("site/" + file)), file + " differs");
   }

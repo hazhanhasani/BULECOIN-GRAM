@@ -1,4 +1,4 @@
-import { MASTER, POOL, parsePool, parseJetton, parseRates, matchesMaster } from "./market.mjs";
+import { MASTER, POOL, parsePool, parseJetton, parseRates, matchesMaster } from "./market.mjs?v=3980e897c9525f0c";
 
 const el = id => document.getElementById(id);
 const show = (id, value) => { el(id).textContent = value; };

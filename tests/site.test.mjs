@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { versionedSite } from '../tools/site-assets.mjs';
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { setImmediate } from 'node:timers/promises';
@@ -73,4 +74,19 @@ test('refresh succeeds, clears stale quotes on outage, then recovers', async t =
   await refresh();
   assert.match(el('priceGram').textContent,/^0\.00071837/);
   assert.equal(el('holders').textContent,'3');
+});
+
+test('market changes invalidate the importing script and HTML, independent of the stylesheet', () => {
+  const index = '<link href="./styles.css"><script src="./app.js"></script>';
+  const js = 'import "./market.mjs";';
+  const build = (market, css) => versionedSite(index, js, market, css);
+  const first = build('pool v1', 'css v1');
+  const second = build('pool v2', 'css v1');
+  const third = build('pool v2', 'css v2');
+  assert.notEqual(first['app.js'], second['app.js']);
+  assert.notEqual(first['index.html'], second['index.html']);
+  assert.equal(second['app.js'], third['app.js']);
+  assert.notEqual(second['index.html'], third['index.html']);
+  assert.deepEqual(versionedSite(third['index.html'], third['app.js'], 'pool v2', 'css v2'), third);
+  assert.throws(() => versionedSite(index, '', 'pool', 'css'));
 });

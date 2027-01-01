@@ -80,6 +80,8 @@ node tools/check.mjs master pool public
 
 The [browser tests](tests/browser.py) exercise eight viewport widths per language, copying, address checks, unavailable data and recovery with local fixtures. To run them with Google Chrome installed, use a Python 3.12 virtual environment and run `python -m pip install playwright==1.62.0` followed by `python tests/browser.py`. The [registry workflow](.github/workflows/registry.yml) compares the project YAML with the submitted commit before running the upstream generator on the pinned base revision.
 
+After changing the stylesheet, market module or browser code, run `node tools/site-assets.mjs` to update the URLs in the site source. The build checks that each revision matches the linked content. The master’s original PNG URL remains unchanged.
+
 To preview the site, run `python3 -m http.server 8080 --directory site` and open [localhost](http://localhost:8080/). Use [GitHub Actions](.github/workflows/pages.yml) as the Pages source. Keep the spelling of `BULECOIN-GRAM`, the `main` branch and [bluecoin-logo.png](https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png) stable because the master references that exact path.
 
 Project checks verify observed responses. The deployed master source is outside this repository. For details and limitations, see the [evidence report](VERIFICATION-EVIDENCE.md).

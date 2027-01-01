@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "tools/site-assets.mjs"
+      - "tools/check.mjs"
       - ".github/workflows/pages.yml"
   public:
   workflow_dispatch:
