@@ -2,10 +2,10 @@ name: TON code and holder identity
 on:
   push:
     branches: [main]
-    paths: ['tools/check.mjs','tools/wallet-audit.mjs','site/market.mjs','tests/wallet-audit.test.mjs','.github/workflows/wallet-audit.yml']
+    paths: ['tools/check.mjs','tools/wallet-audit.mjs','site/market.mjs','tests/wallet-audit.test.mjs','tests/provider-rate.test.mjs','.github/workflows/wallet-audit.yml']
   pull_request:
     branches: [main]
-    paths: ['tools/check.mjs','tools/wallet-audit.mjs','site/market.mjs','tests/wallet-audit.test.mjs','.github/workflows/wallet-audit.yml']
+    paths: ['tools/check.mjs','tools/wallet-audit.mjs','site/market.mjs','tests/wallet-audit.test.mjs','tests/provider-rate.test.mjs','.github/workflows/wallet-audit.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +19,5 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test tests/*.test.mjs
-      - name: Pinned official bytecode and master-derived holders
-        run: node tools/check.mjs wallets
-      - name: Verify underlying STON V2 pool identities and exact reserves
-        run: node tools/check.mjs pool
+      - name: Verify pinned bytecode, holders and STON V2 pool in one rate-limited process
+        run: node tools/check.mjs wallets pool

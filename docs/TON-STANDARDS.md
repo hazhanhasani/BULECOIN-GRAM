@@ -49,7 +49,20 @@ No API key or seed phrase is needed. A TonAPI developer key can optionally
 authenticate server-side reads and improve limits, subject to the provider's
 plan. It is not a wallet key, cannot mint BLUEX or approve a registry listing,
 and must never be embedded in the static site, committed to Git or printed
-in logs. This project does not use or require an authenticated key.
+in logs. This project does not use or require an authenticated key. The
+[official TonAPI authorization policy](https://docs.tonapi.io/tonapi#authorization)
+allows unauthenticated callers approximately one request every four seconds.
+The CLI and each running browser page serialize TonAPI requests and enforce
+at least 4.25 seconds between starts, including retries in the CLI. They
+respect Retry-After; a long cooldown stops requests rather than retrying
+early. STON.fi is a separate provider. Browser refreshes schedule the next
+cycle only after completion. No application can enforce a provider's
+per-IP quota across other independent clients.
+
+The exact 100-million supply check is an observed baseline and an intentional
+drift guard, not a promise of invariant supply: valid burns can reduce it.
+A drift failure requires a new chain observation and review, not an
+automatic conclusion that a security exploit occurred.
 
 ## Exact official fixture provenance
 
@@ -77,11 +90,12 @@ and current/pending administrators absent.
 Use the verified official [Acton v1.1.0 release](https://github.com/ton-blockchain/acton/releases/tag/v1.1.0),
 Linux x86_64 archive SHA-256
 `c2e640eacbb5b6ece1c343cab2ab6d2db74643d0706777aad181ed7e6e1bfc16`,
-version `1.1.0 (9cf4d1f 2026-05-22)`. In a clean disposable directory:
+version `1.1.0 (9cf4d1f 2026-05-22)` (tag commit
+`9cf4d1f410267178e943daf32b44353d99ddb6db`). In a clean disposable directory:
 
 ```sh
 acton --version
-acton new --template jetton --name bluex-reference --license MIT
+acton new --template jetton --name bluex-reference --license MIT bluex-reference
 cd bluex-reference
 acton build --clear-cache --info
 acton test --color never

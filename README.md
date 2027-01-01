@@ -20,7 +20,7 @@
 
 ## Identify BLUEX
 
-Use the [address checker](https://hazhanhasani.github.io/BULECOIN-GRAM/#contract) in English or Persian. It compares the full EQ, UQ or raw address in your browser. The [market dashboard](https://hazhanhasani.github.io/BULECOIN-GRAM/#market) refreshes reserves and indexed prices every minute when open.
+Use the [address checker](https://hazhanhasani.github.io/BULECOIN-GRAM/#contract) in English or Persian. It compares the full EQ, UQ or raw address in your browser. The [market dashboard](https://hazhanhasani.github.io/BULECOIN-GRAM/#market) refreshes reserves and indexed prices 60 seconds after a completed refresh when open.
 
 Compare the **entire jetton master address** before using any token named BlueCoin. The master identifies the asset. A holder’s jetton wallet and the exchange pool have different addresses. BLUEX is not the native Gram (GRAM).
 
@@ -33,7 +33,7 @@ EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ
 | Network | TON mainnet only | [Explorer](https://tonviewer.com/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) |
 | Name and ticker | BlueCoin · BLUEX | [Metadata](https://tonapi.io/v2/jettons/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ) |
 | Precision | 9 decimals · 1 BLUEX = 1,000,000,000 base units | [Identity record](verification/BLUEX.yaml) |
-| Issued supply | 100,000,000 BLUEX | [Master response](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data) |
+| Observed issued supply (valid burns may reduce it) | 100,000,000 BLUEX | [Master response](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_jetton_data) |
 | Minting and control | Minting disabled, no active or pending administrator | [Next administrator](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ/methods/get_next_admin_address) |
 | Market | BLUEX / GRAM on STON.fi V2 | [Pool API](https://api.ston.fi/v1/pools/EQAJTo3VcLriSaMj-HdTzeEX6NJoQCyzG59bdvMW0k9956WX) |
 

@@ -58,10 +58,24 @@ def test_site(browser):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.route("**/*", serve)
     page.clock.install()
+    # Observe the actual page's request starts under the deterministic browser
+    # clock; the route fixtures still prevent any live network request.
+    page.add_init_script("""(() => {
+      const original=window.fetch.bind(window);
+      window.tonApiStarts=[];
+      window.fetch=(url,options)=>{
+        if(new URL(url,location.href).hostname==="tonapi.io")
+          window.tonApiStarts.push(performance.now());
+        return original(url,options);
+      };
+    })()""")
     page.goto(BASE)
     page.get_by_text("No quote", exact=True).wait_for()
     assert page.locator("#holders").inner_text() == "3"
     assert page.locator("#indexVerification").get_attribute("data-state") == "none"
+    assert page.locator("#indexVerification").inner_text() == "none · no verification classification"
+    starts = page.evaluate("window.tonApiStarts")
+    assert len(starts) == 2 and starts[1] - starts[0] >= 4250, starts
     assert page.locator("#priceGram").inner_text().startswith("0.00071837")
     assert page.locator("#poolUsd").inner_text() == "$7.03"
     assert page.locator(".orbit img").evaluate("img => img.naturalWidth") == 1254
@@ -81,6 +95,7 @@ def test_site(browser):
             page.locator("#language").click()
             page.reload()
             page.get_by_text("بدون قیمت", exact=True).wait_for()
+            assert page.locator("#indexVerification").inner_text() == "none · بدون طبقه‌بندی تأیید"
         assert page.locator("html").get_attribute("lang") == language
         assert page.locator("html").get_attribute("dir") == direction
         for width in [320, 360, 393, 540, 760, 768, 1024, 1440]:
@@ -104,8 +119,11 @@ def test_site(browser):
     page.get_by_text("No quote", exact=True).wait_for()
     assert page.locator("#holders").inner_text() == "3"
     assert page.locator("#indexVerification").get_attribute("data-state") == "none"
+    starts = page.evaluate("window.tonApiStarts")
+    assert len(starts) == 6 and all(b-a >= 4250 for a,b in zip(starts,starts[1:])), starts
     assert not errors, errors
     print("Clipboard, local comparison, language preference, outage and recovery passed")
+    print("Actual browser TonAPI requests serialized and paced at >= 4250 ms")
     context.close()
 
 

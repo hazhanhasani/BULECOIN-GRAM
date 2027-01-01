@@ -21,6 +21,14 @@ Read [get_jetton_data](https://tonapi.io/v2/blockchain/accounts/EQCUcgi1T0zSOvRI
 A later read-only check on 2 January 2027 (Tehran) matched the active
 master BOC (1591 bytes) and wallet BOC returned by the master (708 bytes)
 byte-for-byte against the pinned official Tolk Jetton 2.1 ABI catalog.
+A secondary TON Center read-only observation reported active account
+state at logical time `103276992000014`, successful master getter,
+supply `0x16345785d8a0000`, mintability zero and no administrator.
+Its master/wallet BOCs were 1595/712 bytes: after validating the CRC32C
+trailers and removing only the serialization flag and four-byte trailers,
+they matched the same official and compiled bytes. This is a second
+provider's corroborating observation, not a cryptographic state proof.
+
 The three indexed owner addresses independently matched their
 master-derived jetton wallets and each wallet reported the expected
 owner, BLUEX master and exact base-unit balance. The validated balances

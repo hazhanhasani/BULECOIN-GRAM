@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { setTimeout as wait } from "node:timers/promises";
-import { MASTER, POOL, parsePool, parseJetton, parseRates } from "../site/market.mjs";
+import { MASTER, POOL, parsePool, parseJetton, parseRates, createTonApiScheduler, retryAfterMs } from "../site/market.mjs";
 
 import { checkAssets } from "./site-assets.mjs";
 import { MAX_HOLDERS, verifyHolderPage, verifyHolderWallet, reconcileSupply, compareCodeFixtures, POOL_WALLETS, verifyPoolWallets } from "./wallet-audit.mjs";
@@ -64,15 +64,38 @@ export function comparePool(indexed, direct) {
   }
 }
 
-async function request(url) {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const response = await fetch(url, { signal: AbortSignal.timeout(15000), cache: "no-store" });
-    if (response.ok) return response;
-    if (response.status !== 429 && response.status < 500) throw Error(url + " returned " + response.status);
-    await wait(2000 * (attempt + 1));
-  }
-  throw Error("Provider unavailable for " + url);
+// One shared scheduler covers every TonAPI read and every retry in this process.
+export function createRequester({
+  now=()=>performance.now(), sleep=wait, wallNow=()=>Date.now(),
+  fetchImpl=(url,options)=>fetch(url,options)
+}={}) {
+  const gate=createTonApiScheduler({now,sleep});
+  return async function request(url) {
+    const target=new URL(url);
+    const isTon=target.protocol==="https:" && target.hostname==="tonapi.io";
+    for(let attempt=0;attempt<3;attempt++) {
+      let delay;
+      const run=async()=>{
+        const response=await fetchImpl(url,{signal:AbortSignal.timeout(15000),cache:"no-store",redirect:"error"});
+        // An HTTP-date/seconds Retry-After controls the entire TonAPI queue,
+        // not just this operation. Longer delays stop work rather than retry early.
+        if(response.status===429 || response.status>=500) {
+          delay=retryAfterMs(response.headers?.get("retry-after"),wallNow()) ??
+            (response.status===429 ? 5000 : 2000)*(attempt+1);
+          if(isTon) gate.defer(delay);
+        }
+        return response;
+      };
+      const response=await (isTon?gate.schedule(run):run());
+      if(response.ok) return response;
+      if(response.status!==429 && response.status<500) throw Error(url+" returned "+response.status);
+      if(!isTon && delay>30000) throw Error("Retry-After exceeds wait bound for "+target.hostname);
+      if(attempt<2 && !isTon) await sleep(delay);
+    }
+    throw Error("Provider unavailable for "+target.hostname);
+  };
 }
+const request=createRequester();
 
 async function json(url) {
   const response = await request(url);
@@ -82,17 +105,14 @@ async function json(url) {
 async function checkMaster() {
   const base = "https://tonapi.io/v2/blockchain/accounts/" + MASTER + "/methods/";
   const data = await json(base + "get_jetton_data");
-  await wait(1200);
   const next = await json(base + "get_next_admin_address");
   verifyContract(data, next);
   console.log("Contract", {supply: data.decoded.total_supply, mintable: false, admin: null, nextAdmin: null});
-  await wait(1200);
   const token = await json("https://tonapi.io/v2/jettons/" + MASTER);
   assert.equal(token.metadata.image, logo);
   assert.equal(token.metadata.name, "BlueCoin");
   const holders = parseJetton(token);
   console.log("TonAPI index", {holders, verification: token.verification});
-  await wait(1200);
   const usd = parseRates(await json("https://tonapi.io/v2/rates?tokens=" + MASTER + "&currencies=usd,ton"));
   console.log("Indexed USD price", usd ?? "no quote");
 }
@@ -112,12 +132,8 @@ async function checkCodeAndWallets() {
     assert.equal(createHash("sha256").update(bytes).digest("hex"),hash,"Official fixture bytes changed");
     reference[kind] = bytes;
   }
-  // Serialize the provider reads and pause between requests. No API key is required.
-  const readTon = async suffix => {
-    const value = await json("https://tonapi.io/v2/" + suffix);
-    await wait(1200);
-    return value;
-  };
+  // The shared rate-limited requester also covers every wallet lookup and retry.
+  const readTon = suffix => json("https://tonapi.io/v2/" + suffix);
   const path = "blockchain/accounts/" + MASTER;
   const account = await readTon(path);
   const master = await readTon(path + "/methods/get_jetton_data");
@@ -141,7 +157,8 @@ async function checkCodeAndWallets() {
   // Recheck the master after the per-wallet queries. This is snapshot comparison,
   // not a same-block proof; a concurrent transfer or burn can require a re-run.
   const finalMaster = await readTon(path + "/methods/get_jetton_data");
-  verifyContract(finalMaster,next);
+  const finalNext = await readTon(path + "/methods/get_next_admin_address");
+  verifyContract(finalMaster,finalNext);
   compareCodeFixtures(account,finalMaster,reference);
   assert.equal(finalMaster.decoded.total_supply,total.toString(),"Supply changed during audit");
   console.log("Wallet identities verified; balances reconcile with master supply", {count, totalBaseUnits:total.toString()});
@@ -152,9 +169,7 @@ async function checkPool() {
   const pool = parsePool(indexed);
   const ton = "https://tonapi.io/v2/blockchain/accounts/";
   const direct = await json(ton + POOL + "/methods/get_pool_data");
-  await wait(1200);
   const pton = await json(ton + POOL_WALLETS.ptonWallet + "/methods/get_wallet_data");
-  await wait(1200);
   const bluex = await json(ton + POOL_WALLETS.bluexWallet + "/methods/get_wallet_data");
   verifyPoolWallets(indexed,direct,pton,bluex);
   console.log("STON.fi exact reserves and router-owned pTON/BLUEX master identities match", pool);
