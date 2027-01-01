@@ -37,6 +37,18 @@ The pool is very shallow. Its reserve ratio alone does not establish a realizabl
 - [Submission 6529](https://github.com/tonkeeper/ton-assets/pull/6529) closed without merge on 19 October 2026. No detailed reviewer feedback was present.
 - At inspection, the master was absent from [the generated registry](https://github.com/tonkeeper/ton-assets/blob/main/jettons.json). The direct PNG and project site returned 404 during the initial anonymous checks. This finding does not establish why earlier submissions closed.
 
+### Publication and validation results
+
+The repository is now public. On 2 January 2027 (Tehran time), the [site](https://hazhanhasani.github.io/BULECOIN-GRAM/) and the [exact PNG URL in the contract](https://raw.githubusercontent.com/hazhanhasani/BULECOIN-GRAM/main/bluecoin-logo.png) were accessible again. The published PNG bytes matched the project file. The website showed live reserves, an explicit low-liquidity warning, three holder addresses and no positive indexed price.
+
+| Check | Result |
+| --- | --- |
+| [Master and administrators](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53200398311) | Direct TON Center and TonAPI getter checks passed. The optional legacy index endpoint still returned 409. |
+| [Pool](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53200218014) | The pool contract reported raw reserves of 5000000027 and 6960185222757, matching the STON.fi API. |
+| [Deployment](https://github.com/hazhanhasani/BULECOIN-GRAM/actions/runs/53200398722) | The second attempt passed the tests and compared public resources with the deployed sources after enabling Pages. |
+
+The local candidate passed the registry's [jetton metadata validation function](https://github.com/tonkeeper/ton-assets/blob/c006fde3e64e30df6c8fe4a3a9f4105d763e908d/generator.py) and a separate address comparison against all 3,499 entries in that revision of the generated list. These results concern file syntax and identity only.
+
 ## Before requesting another review
 
 1. Keep the master image URL stable. Its path includes the original spelling `BULECOIN-GRAM`, the `main` branch and lowercase `bluecoin-logo.png`. A renamed repository, branch or file can break that URL.
