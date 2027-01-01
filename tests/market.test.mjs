@@ -108,3 +108,19 @@ test('website navigation, translation and identity anchors are unambiguous', () 
   assert.doesNotMatch(html,/<form\b|<iframe\b|http:\/\/|\bBNB\b|\bBSC\b/i);
   assert.doesNotMatch(html, /data-fa="[^"]*">[^<]*<[^/]/);
 });
+
+test('the registry record, master address and public links stay consistent', () => {
+  const sources = ['README.md', 'VERIFICATION-EVIDENCE.md', 'site/index.html'];
+  for (const file of sources) {
+    const content = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+    assert.ok(content.includes(MASTER), file);
+    assert.ok(content.includes(POOL), file);
+    assert.ok(content.includes('https://github.com/tonkeeper/ton-assets/pull/7205'), file);
+  }
+  const record = readFileSync(new URL('../verification/BLUEX.yaml', import.meta.url), 'utf8');
+  assert.match(record, /^name: BlueCoin$/m);
+  assert.equal(record.split('\n').filter(line => /^address:/.test(line)).length, 1);
+  for (const [, url] of record.matchAll(/"([^"]+)"/g)) {
+    assert.ok(url.startsWith('https://') && html.includes('"' + url + '"'), url);
+  }
+});

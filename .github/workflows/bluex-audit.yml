@@ -21,7 +21,7 @@ jobs:
     env:
       JETTON_MASTER: EQCUcgi1T0zSOvRIIM4ucj83GI2xqTxrLhaAlwaH8tOw9oTJ
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check expected master values
@@ -46,14 +46,14 @@ jobs:
             -d "{\"address\":\"${JETTON_MASTER}\",\"method\":\"get_next_admin_address\",\"stack\":[]}" \
             -o audit/next-admin.json
 
-          # Indexer APIs are best effort after ownership revocation; they may briefly return 409.
+          # Record provider snapshots separately from the required master getters.
           if curl --fail --silent --show-error --retry 1 \
             "https://tonapi.io/v2/jettons/${JETTON_MASTER}" \
             -o audit/tonapi.json; then
             echo 'TONAPI query: OK'
           else
             printf '{}\n' > audit/tonapi.json
-            echo '::warning::TONAPI indexer not ready yet.'
+            echo '::warning::Optional TonAPI snapshot unavailable. See the required master checks above.'
           fi
 
           sleep 2
@@ -63,7 +63,7 @@ jobs:
             echo 'TON Center token indexer: OK'
           else
             printf '{}\n' > audit/toncenter-token-data.json
-            echo '::warning::TON Center token indexer not ready yet.'
+            echo '::warning::Legacy TON Center getTokenData unavailable. See the HTTP response and direct getter results.'
           fi
 
       - name: Print and validate direct contract state
@@ -88,7 +88,7 @@ jobs:
           jq -e '.exit_code == 0 and .stack[0] == {"type":"list","value":[]}' audit/next-admin.json
 
       - name: Upload raw public audit data
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bluex-onchain-audit
           path: audit/*.json

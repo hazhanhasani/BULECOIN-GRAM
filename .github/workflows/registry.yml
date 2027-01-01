@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Check identity and artwork
         run: node tools/check.mjs
       - name: Read the submitted file from the exact fork revision
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: hazhanhasani/ton-assets
           ref: 15d723f51fc8c5fa7899c2128a0c7979f020cddf
@@ -30,13 +30,13 @@ jobs:
       - name: Verify the project and submitted YAML are identical
         run: cmp verification/BLUEX.yaml submission/jettons/BLUEX.yaml
       - name: Get the reviewed upstream registry at the submission base
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tonkeeper/ton-assets
           ref: c006fde3e64e30df6c8fe4a3a9f4105d763e908d
           path: registry
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Run the upstream generator in a disposable checkout
